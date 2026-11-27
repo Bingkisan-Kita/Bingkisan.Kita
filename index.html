@@ -494,6 +494,16 @@
    aspect-ratio: 1/1
   }
 
+  .thumb svg,
+  .thumb img,
+  .d-art img,
+  .c-thumb img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block
+  }
+
   .thumb svg {
    width: 100%;
    height: 100%
@@ -1469,8 +1479,8 @@
     </label>
     <div class="chips" id="chips" role="tablist" aria-label="Kategori"></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden><b>Parcel tidak ditemukan</b><span id="emptyMsg">Coba kata lain atau pilih
-      kategori Semua.</span></div>
+    <div class="empty" id="empty" hidden><b id="emptyTitle">Parcel tidak ditemukan</b><span id="emptyMsg">Coba kata lain
+      atau pilih kategori Semua.</span></div>
    </div>
   </section>
 
@@ -1532,7 +1542,7 @@
   <div class="wrap">
    <a class="brand" href="#" id="footBrand"></a>
    <p>WhatsApp <a id="waFoot" target="_blank" rel="noopener"></a></p>
-   <p style="margin-top:6px">Website demo. Gambar produk masih ilustrasi.</p>
+   <p style="margin-top:6px">Produk tanpa foto ditampilkan dengan ilustrasi.</p>
    <p style="margin-top:6px">© <span id="yr"></span> Bingkisan Kita</p>
   </div>
  </footer>
@@ -1701,76 +1711,22 @@
 
  <script>
   /* ============================================================
-     PENGATURAN TOKO — ubah di sini
+     SUMBER DATA — produk & pengaturan diambil dari API (dikelola lewat admin.html)
      ============================================================ */
-  const STORE = {
-   wa: '6285896627178',               // format internasional, tanpa + dan 0 di depan
-   waDisplay: '0858-9662-7178',
-   address: 'Alamat toko (ganti dengan alamat asli)',
-   hours: 'Setiap hari, 08.00–17.00 WIB',
-   maps: 'https://www.google.com/maps/search/?api=1&query=Bingkisan+Kita'
-  };
+  const API = 'https://bingkisan-api.bingkisankita.workers.dev';
 
-  const CATS = [
-   { id: 'all', label: 'Semua' },
-   { id: 'lebaran', label: 'Parcel Lebaran' },
-   { id: 'kue', label: 'Kue kering' },
-   { id: 'buah', label: 'Parcel buah' },
-   { id: 'snack', label: 'Snack' },
-   { id: 'sembako', label: 'Sembako' },
-   { id: 'hampers', label: 'Hampers' }
-  ];
+  let STORE = { wa: '6285896627178', waDisplay: '0858-9662-7178', address: '', hours: '', maps: '' };
+  let CATS = [{ id: 'all', label: 'Semua' }];
+  let PRODUCTS = [];
 
-  /* Data produk demo. Nanti bisa diganti data dari dashboard admin. */
-  const PRODUCTS = [
-   {
-    id: 'p1', name: 'Parcel Lebaran Klasik', cat: 'lebaran', price: 250000, tag: '', art: 'basket',
-    c: { bg: '#FDE4E8', a: '#C8102E', b: '#EF6F8E', r: '#D6A85A' },
-    desc: 'Parcel keranjang rotan dengan isi favorit keluarga. Cocok untuk tetangga, saudara, dan rekan kerja.',
-    items: ['Sirup 460 ml', 'Biskuit kaleng 300 g', 'Wafer cokelat', 'Kacang mete 200 g', 'Teh celup premium', 'Keranjang rotan, plastik parcel, dan pita']
-   },
-   {
-    id: 'p2', name: 'Parcel Lebaran Premium', cat: 'lebaran', price: 485000, tag: 'Terlaris', art: 'basket',
-    c: { bg: '#FBD9E0', a: '#9E0B24', b: '#E0344F', r: '#D6A85A' },
-    desc: 'Isi lebih lengkap dengan kurma dan kue kaleng premium, dirangkai dalam keranjang besar.',
-    items: ['Kurma premium 500 g', 'Kue kaleng premium', 'Sirup 2 botol', 'Kacang mete dan almond', 'Cokelat batang', 'Teh dan kopi sachet', 'Keranjang besar dan kartu ucapan']
-   },
-   {
-    id: 'p3', name: 'Parcel Kue Kering Trio', cat: 'kue', price: 185000, tag: '', art: 'jars',
-    c: { bg: '#FFEFF2', a: '#C8102E', b: '#F5A3B5', r: '#D6A85A' },
-    desc: 'Tiga toples kue kering buatan rumahan di atas nampan kayu, diikat pita satin.',
-    items: ['Nastar 250 g', 'Kastengel 250 g', 'Putri salju 250 g', 'Nampan kayu dan pita satin']
-   },
-   {
-    id: 'p4', name: 'Parcel Buah Segar', cat: 'buah', price: 320000, tag: '', art: 'fruit',
-    c: { bg: '#FDE9EC', a: '#C8102E', b: '#EF6F8E', r: '#E0344F' },
-    desc: 'Buah segar pilihan yang dirangkai pada hari pengambilan supaya tetap segar.',
-    items: ['Apel fuji', 'Anggur merah', 'Jeruk mandarin', 'Pir', 'Kiwi', 'Keranjang rotan dan plastik bening']
-   },
-   {
-    id: 'p5', name: 'Parcel Snack Ceria', cat: 'snack', price: 135000, tag: 'Baru', art: 'box',
-    c: { bg: '#FFE8EE', a: '#E0344F', b: '#F9C5D1', r: '#9E0B24' },
-    desc: 'Kotak kado berisi aneka camilan. Pas untuk anak-anak dan hadiah ulang tahun.',
-    items: ['Keripik aneka rasa', 'Wafer dan biskuit', 'Cokelat mini', 'Permen dan jelly', 'Minuman kotak', 'Kotak kado dan pita']
-   },
-   {
-    id: 'p6', name: 'Hampers Rose Box', cat: 'hampers', price: 365000, tag: '', art: 'box',
-    c: { bg: '#FBE3E8', a: '#9E0B24', b: '#EF6F8E', r: '#D6A85A' },
-    desc: 'Hampers elegan dalam hard box, cocok untuk hadiah spesial dan ucapan terima kasih.',
-    items: ['Cokelat praline 12 pcs', 'Cookies butter', 'Mug keramik', 'Lilin aromaterapi mini', 'Kartu ucapan custom', 'Hard box dan bunga kering']
-   },
-   {
-    id: 'p7', name: 'Parcel Sembako Berkah', cat: 'sembako', price: 285000, tag: '', art: 'sembako',
-    c: { bg: '#FFF0F2', a: '#C8102E', b: '#F5A3B5', r: '#D6A85A' },
-    desc: 'Paket kebutuhan pokok untuk berbagi. Bisa dipesan dalam jumlah banyak.',
-    items: ['Beras premium 5 kg', 'Minyak goreng 2 L', 'Gula pasir 1 kg', 'Teh celup', 'Susu kental manis', 'Mi instan 5 bungkus']
-   },
-   {
-    id: 'p8', name: 'Hampers Mini Sweet', cat: 'hampers', price: 95000, tag: 'Hemat', art: 'box',
-    c: { bg: '#FFEAF0', a: '#EF6F8E', b: '#FDE4E8', r: '#C8102E' },
-    desc: 'Hampers kecil yang manis untuk teman, guru, atau souvenir acara.',
-    items: ['Cokelat mini', 'Cookies 100 g', 'Kartu ucapan', 'Kotak mini dan pita']
-   }
+  /* Warna ilustrasi cadangan (dipakai kalau produk belum punya foto) */
+  const PALETTES = [
+   { bg: '#FDE4E8', a: '#C8102E', b: '#EF6F8E', r: '#D6A85A' },
+   { bg: '#FBD9E0', a: '#9E0B24', b: '#E0344F', r: '#D6A85A' },
+   { bg: '#FFEFF2', a: '#C8102E', b: '#F5A3B5', r: '#D6A85A' },
+   { bg: '#FFE8EE', a: '#E0344F', b: '#F9C5D1', r: '#9E0B24' },
+   { bg: '#FBE3E8', a: '#9E0B24', b: '#EF6F8E', r: '#D6A85A' },
+   { bg: '#FFEAF0', a: '#EF6F8E', b: '#FDE4E8', r: '#C8102E' }
   ];
 
   /* ============================================================
@@ -1836,6 +1792,10 @@
    const sp = `${spark(36, 46, 7, opts.hero ? '#fff' : c.b)}${spark(166, 58, 5, opts.hero ? '#FFD3DC' : c.b)}${spark(162, 166, 4, opts.hero ? '#fff' : c.b)}`;
    return `<svg viewBox="0 0 200 200" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${bg}${sp}${ART[type](c)}</svg>`;
   }
+  function pic(p) {
+   if (p.image) return `<img src="${API}/img/${encodeURIComponent(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
+   return art(p.art, p.c);
+  }
   function logo(id) {
    return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EF6F8E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#9E0B24"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#${id})"/><rect x="12" y="23" width="24" height="15" rx="2.5" fill="#fff"/><rect x="10" y="18" width="28" height="7" rx="2" fill="#FBD9E0"/><rect x="22" y="18" width="4" height="20" fill="#C8102E"/><path d="M24 18c-1.5-5-9-7-9-2.6 0 3.2 5.5 3.6 9 2.6z M24 18c1.5-5 9-7 9-2.6 0 3.2-5.5 3.6-9 2.6z" fill="#fff"/><circle cx="24" cy="18" r="2.2" fill="#FBD9E0"/></svg>`;
   }
@@ -1844,28 +1804,31 @@
      LOGIKA
      ============================================================ */
   const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rp = n => 'Rp ' + n.toLocaleString('id-ID');
-  const byId = id => PRODUCTS.find(p => p.id === id);
+  const byId = id => PRODUCTS.find(p => String(p.id) === String(id));
   const catLabel = id => (CATS.find(c => c.id === id) || {}).label || '';
   let activeCat = 'all', query = '';
 
   /* Keranjang hanya menyimpan id + jumlah. Harga selalu diambil dari PRODUCTS,
      jadi harga yang diedit di browser tidak ikut terbawa. */
   let cart = {};
-  try {
-   const saved = JSON.parse(localStorage.getItem('bk_cart') || '{}');
-   for (const k in saved) {
-    const q = saved[k];
-    if (byId(k) && Number.isInteger(q) && q > 0 && q < 100) cart[k] = q;
-   }
-  } catch (e) { }
+  function restoreCart() {
+   try {
+    const saved = JSON.parse(localStorage.getItem('bk_cart') || '{}');
+    for (const k in saved) {
+     const q = saved[k];
+     if (byId(k) && Number.isInteger(q) && q > 0 && q < 100) cart[k] = q;
+    }
+   } catch (e) { }
+  }
   function save() { try { localStorage.setItem('bk_cart', JSON.stringify(cart)); } catch (e) { } }
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(cart).reduce((s, [id, q]) => s + byId(id).price * q, 0);
 
   function renderChips() {
    $('#chips').innerHTML = CATS.map(c =>
-    `<button class="chip${c.id === activeCat ? ' active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${c.label}</button>`).join('');
+    `<button class="chip${c.id === activeCat ? ' active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${esc(c.label)}</button>`).join('');
   }
   function renderGrid() {
    const q = query.trim().toLowerCase();
@@ -1873,15 +1836,15 @@
     (activeCat === 'all' || p.cat === activeCat) &&
     (!q || (p.name + ' ' + p.items.join(' ')).toLowerCase().includes(q)));
    $('#grid').innerHTML = list.map(p => `
-    <article class="card" data-open="${p.id}" tabindex="0" aria-label="${p.name}, ${rp(p.price)}">
-      <div class="thumb">${art(p.art, p.c)}${p.tag ? `<span class="tag${p.tag === 'Terlaris' ? ' hot' : ''}">${p.tag}</span>` : ''}</div>
-      <span class="card-cat">${catLabel(p.cat)}</span>
-      <h3>${p.name}</h3>
-      <ul class="card-isi">${p.items.slice(0, 3).map(i => `<li>${i}</li>`).join('')}${p.items.length > 3 ? `<li class="more">+${p.items.length - 3} isi lainnya</li>` : ''}</ul>
+    <article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${rp(p.price)}">
+      <div class="thumb">${pic(p)}${p.tag ? `<span class="tag${p.tag === 'Terlaris' ? ' hot' : ''}">${esc(p.tag)}</span>` : ''}</div>
+      <span class="card-cat">${esc(catLabel(p.cat))}</span>
+      <h3>${esc(p.name)}</h3>
+      <ul class="card-isi">${p.items.slice(0, 3).map(i => `<li>${esc(i)}</li>`).join('')}${p.items.length > 3 ? `<li class="more">+${p.items.length - 3} isi lainnya</li>` : ''}</ul>
       <strong class="card-price">${rp(p.price)}</strong>
       <div class="card-foot">
-        <button class="buy" data-buy="${p.id}" aria-label="Pesan ${p.name} sekarang">Pesan</button>
-        <button class="add" data-add="${p.id}" aria-label="Tambah ${p.name} ke keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="buy" data-buy="${p.id}" aria-label="Pesan ${esc(p.name)} sekarang">Pesan</button>
+        <button class="add" data-add="${p.id}" aria-label="Tambah ${esc(p.name)} ke keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </article>`).join('');
    $('#empty').hidden = list.length > 0;
@@ -1913,13 +1876,13 @@
    const p = byId(id); if (!p) return;
    detailId = id; detailQty = 1;
    $('#detailBody').innerHTML = `
-    <div class="d-art">${art(p.art, p.c)}</div>
-    <span class="card-cat">${catLabel(p.cat)}</span>
-    <h3 class="d-title">${p.name}</h3>
+    <div class="d-art">${pic(p)}</div>
+    <span class="card-cat">${esc(catLabel(p.cat))}</span>
+    <h3 class="d-title">${esc(p.name)}</h3>
     <div class="d-price">${rp(p.price)}</div>
-    <p class="d-desc">${p.desc}</p>
+    <p class="d-desc">${esc(p.desc)}</p>
     <p class="d-sub">Isi parcel</p>
-    <ul class="d-items">${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    <ul class="d-items">${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
     <p class="d-note">Isi bisa sedikit berbeda menyesuaikan stok. Ingin isi custom? Tulis di catatan saat memesan.</p>`;
    updDetail();
    openSheet('detailSheet');
@@ -1937,7 +1900,7 @@
    const p = byId(id); if (!p) return;
    cart[id] = Math.min(99, (cart[id] || 0) + q);
    afterCart();
-   toast(`${p.name} masuk keranjang`);
+   toast(`${esc(p.name)} masuk keranjang`);
    const b = $('.cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   }
   function changeQty(id, d) {
@@ -1966,10 +1929,10 @@
    $('#cartItems').innerHTML = ids.map(id => {
     const p = byId(id), q = cart[id];
     return `<div class="c-item">
-      <div class="c-thumb">${art(p.art, p.c)}</div>
-      <div class="c-info"><b>${p.name}</b><small>${rp(p.price)} / paket</small>
+      <div class="c-thumb">${pic(p)}</div>
+      <div class="c-info"><b>${esc(p.name)}</b><small>${rp(p.price)} / paket</small>
         <div class="c-row">
-          <div class="qty"><button data-dec="${id}" aria-label="Kurangi ${p.name}">−</button><span>${q}</span><button data-inc="${id}" aria-label="Tambah ${p.name}">+</button></div>
+          <div class="qty"><button data-dec="${id}" aria-label="Kurangi ${esc(p.name)}">−</button><span>${q}</span><button data-inc="${id}" aria-label="Tambah ${esc(p.name)}">+</button></div>
           <strong>${rp(p.price * q)}</strong>
         </div>
         <button class="del" data-del="${id}">Hapus</button>
@@ -2000,7 +1963,7 @@
   function sendWA(entries, d) {
    const tgl = new Date(d.date + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
    let sum = 0;
-   const lines = entries.map(([id, q], i) => { const p = byId(id); sum += p.price * q; return `${i + 1}. ${p.name} x${q} = ${rp(p.price * q)}`; });
+   const lines = entries.map(([id, q], i) => { const p = byId(id); sum += p.price * q; return `${i + 1}. ${esc(p.name)} x${q} = ${rp(p.price * q)}`; });
    const msg =
     `Halo Bingkisan Kita, saya ingin memesan:
 
@@ -2034,8 +1997,8 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
   }
   function renderOrder() {
    const p = byId(orderId);
-   $('#oProd').innerHTML = `<div class="c-thumb">${art(p.art, p.c)}</div>
-    <div><b>${p.name}</b><small>${rp(p.price)} / paket</small>
+   $('#oProd').innerHTML = `<div class="c-thumb">${pic(p)}</div>
+    <div><b>${esc(p.name)}</b><small>${rp(p.price)} / paket</small>
     <div class="qty"><button type="button" id="oMinus" aria-label="Kurangi">−</button><span>${orderQty}</span><button type="button" id="oPlus" aria-label="Tambah">+</button></div></div>`;
    $('#oTotal').textContent = rp(p.price * orderQty);
    $('#oMinus').onclick = () => { if (orderQty > 1) { orderQty--; renderOrder(); } };
@@ -2089,20 +2052,49 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
   });
 
   /* ---- Init ---- */
+  function applyStore() {
+   $('#storeAddress').textContent = STORE.address || '-';
+   document.querySelectorAll('.js-addr').forEach(el => el.textContent = STORE.address || '-');
+   $('#storeHours').textContent = STORE.hours || '-';
+   if (/^https:\/\//.test(STORE.maps)) $('#mapsLink').href = STORE.maps;
+   const wa = `https://wa.me/${STORE.wa}`;
+   $('#waLink').href = wa; $('#waFoot').href = wa; $('#waFoot').textContent = STORE.waDisplay;
+  }
+  async function loadCatalog() {
+   $('#grid').innerHTML = '';
+   $('#empty').hidden = false;
+   $('#emptyTitle').textContent = 'Memuat katalog…';
+   $('#emptyMsg').textContent = '';
+   try {
+    const res = await fetch(API + '/api/catalog');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    CATS = [{ id: 'all', label: 'Semua' }].concat((d.categories || []).filter(c => (d.products || []).some(p => p.cat === c.id)));
+    PRODUCTS = (d.products || []).map((p, i) => Object.assign({}, p, { items: Array.isArray(p.items) ? p.items : [], c: PALETTES[i % PALETTES.length] }));
+    const st = d.settings || {};
+    STORE = {
+     wa: /^62\d{8,13}$/.test(st.wa || '') ? st.wa : STORE.wa, waDisplay: st.wa_display || STORE.waDisplay,
+     address: st.address || '', hours: st.hours || '', maps: st.maps || ''
+    };
+    $('#emptyTitle').textContent = 'Parcel tidak ditemukan';
+    $('#emptyMsg').textContent = 'Coba kata lain atau pilih kategori Semua.';
+    applyStore(); restoreCart(); renderChips(); renderGrid(); afterCart();
+   } catch (e) {
+    $('#emptyTitle').textContent = 'Katalog belum bisa dimuat';
+    $('#emptyMsg').innerHTML = 'Periksa koneksi internet, lalu <button class="chip" id="retryBtn" style="margin-top:10px">Coba lagi</button>';
+    $('#retryBtn').onclick = loadCatalog;
+    $('#resultCount').textContent = '';
+   }
+  }
   (function init() {
    $('#heroArt').innerHTML = art('basket', { a: '#FFFFFF', b: '#FBD9E0', r: '#D6A85A' }, { hero: true });
    $('#footBrand').innerHTML = logo('lg2') + '<span><span class="brand-name">Bingkisan <span>Kita</span></span></span>';
-   $('#storeAddress').textContent = STORE.address;
-   document.querySelectorAll('.js-addr').forEach(el => el.textContent = STORE.address);
-   $('#storeHours').textContent = STORE.hours;
-   $('#mapsLink').href = STORE.maps;
-   const wa = `https://wa.me/${STORE.wa}`;
-   $('#waLink').href = wa; $('#waFoot').href = wa; $('#waFoot').textContent = STORE.waDisplay;
    $('#yr').textContent = new Date().getFullYear();
    const d = new Date(); d.setDate(d.getDate() + 1);
    const minDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
    $('#date').min = minDate; $('#odate').min = minDate;
-   renderChips(); renderGrid(); afterCart();
+   renderChips(); afterCart();
+   loadCatalog();
   })();
  </script>
 </body>
