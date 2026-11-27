@@ -877,18 +877,40 @@
    try {
     const r = await api('/api/login', { method: 'POST', json: { password: $('#pw').value } });
     token = r.token;
-    try { sessionStorage.setItem('bk_admin', token); sessionStorage.setItem('bk_exp', r.expires); } catch (e) { }
+    try { sessionStorage.setItem('bk_admin', token); sessionStorage.setItem('bk_exp', r.expires); sessionStorage.setItem('bk_idle', r.idle_minutes || 30); } catch (e) { }
+    markActive(true);
     $('#pw').value = ''; hidePw();
     showApp();
    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
    btn.disabled = false; btn.textContent = 'Masuk';
   });
+  /* ===== Batas tidak aktif ===== */
+  let lastActive = 0, lastPing = 0;
+  function idleMs() { let m = 30; try { m = Number(sessionStorage.getItem('bk_idle')) || 30; } catch (e) { } return m * 60000; }
+  function markActive(force) {
+   const now = Date.now();
+   if (!force && now - lastActive < 15000) return;
+   lastActive = now; try { sessionStorage.setItem('bk_last', now); } catch (e) { }
+   // beri tahu server bahwa admin masih aktif (paling sering tiap 5 menit)
+   if (token && now - lastPing > 5 * 60000) { lastPing = now; if (!force) api('/api/admin/ping').catch(() => { }); }
+  }
+  function idleCheck() {
+   if (!token) return;
+   let last = lastActive; try { last = Number(sessionStorage.getItem('bk_last')) || lastActive; } catch (e) { }
+   let exp = 0; try { exp = Number(sessionStorage.getItem('bk_exp')) || 0; } catch (e) { }
+   if (Date.now() - last > idleMs()) logout('idle');
+   else if (exp && Date.now() > exp) logout(true);
+  }
+  ['click', 'keydown', 'touchstart', 'scroll', 'input'].forEach(ev => document.addEventListener(ev, () => { if (token) markActive(); }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) idleCheck(); });
+  setInterval(idleCheck, 30000);
+
   async function logout(expired) {
-   if (!expired && token) { try { await api('/api/logout', { method: 'POST' }); } catch (e) { } }
-   token = ''; try { sessionStorage.removeItem('bk_admin'); sessionStorage.removeItem('bk_exp'); } catch (e) { }
+   if ((!expired || expired === 'idle') && token) { const t = token; try { await fetch(API + '/api/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + t } }); } catch (e) { } }
+   token = ''; try { ['bk_admin', 'bk_exp', 'bk_last', 'bk_idle'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { }
    closeSheet();
    $('#appView').hidden = true; $('#loginView').hidden = false;
-   if (expired) { const er = $('#loginErr'); er.textContent = 'Sesi berakhir. Silakan masuk lagi.'; er.hidden = false; }
+   if (expired) { const er = $('#loginErr'); er.textContent = expired === 'idle' ? 'Anda otomatis keluar karena tidak ada aktivitas selama 30 menit. Silakan masuk lagi.' : 'Sesi berakhir. Silakan masuk lagi.'; er.hidden = false; }
   }
   $('#logoutBtn').onclick = () => logout(false);
 
@@ -1085,7 +1107,7 @@
   });
 
   /* ===== Mulai ===== */
-  if (token) showApp();
+  if (token) { idleCheck(); if (token) { markActive(true); showApp(); } }
  </script>
 </body>
 
