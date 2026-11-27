@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>Bingkisan Kita · Parcel & hampers untuk orang tersayang</title>
+ <meta name="description"
+  content="Katalog parcel Lebaran, parcel buah, kue kering, sembako, dan hampers. Pesan lewat WhatsApp, ambil di tempat.">
+ <meta name="theme-color" content="#C8102E">
+ <link rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23C8102E'/%3E%3Crect x='12' y='22' width='24' height='16' rx='2.5' fill='white'/%3E%3Crect x='10' y='17' width='28' height='7' rx='2' fill='%23FBD9E0'/%3E%3Crect x='22' y='17' width='4' height='21' fill='%23C8102E'/%3E%3C/svg%3E">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet">
+ <style>
+  :root {
+   --mawar: #FFF3F5;
+   /* latar */
+   --kelopak: #FBD9E0;
+   /* permukaan pink lembut */
+   --kelopak-2: #FDE8EC;
+   --delima: #C8102E;
+   /* merah utama */
+   --delima-tua: #9E0B24;
+   --jambu: #EF6F8E;
+   /* pink aksen */
+   --anggur: #4B0F1F;
+   /* teks gelap */
+   --abu: #8C5E69;
+   /* teks sekunder */
+   --garis: #F2C9D2;
+   --emas: #D6A85A;
+   --serif: 'Fraunces', Georgia, serif;
+   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0
+  }
+
+  html {
+   scroll-behavior: smooth;
+   -webkit-tap-highlight-color: transparent
+  }
+
+  body {
+   font-family: var(--sans);
+   background: var(--mawar);
+   color: var(--anggur);
+   font-size: 15px;
+   line-height: 1.55;
+   min-height: 100vh
+  }
+
+  body.lock {
+   overflow: hidden
+  }
+
+  svg {
+   display: block
+  }
+
+  button {
+   font: inherit;
+   color: inherit;
+   background: none;
+   border: 0;
+   cursor: pointer
+  }
+
+  input,
+  select,
+  textarea {
+   font: inherit;
+   color: inherit
+  }
+
+  a {
+   color: inherit
+  }
+
+  :focus-visible {
+   outline: 3px solid var(--jambu);
+   outline-offset: 2px;
+   border-radius: 8px
+  }
+
+  .wrap {
+   max-width: 1120px;
+   margin: 0 auto;
+   padding: 0 18px
+  }
+
+  .sr {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip: rect(0 0 0 0)
+  }
+
+  /* ===== Header ===== */
+  .top {
+   position: sticky;
+   top: 0;
+   z-index: 30;
+   background: rgba(255, 243, 245, .9);
+   backdrop-filter: blur(14px);
+   -webkit-backdrop-filter: blur(14px);
+   border-bottom: 1px solid var(--garis)
+  }
+
+  .top .wrap {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   height: 64px
+  }
+
+  .brand {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   text-decoration: none
+  }
+
+  .brand svg {
+   width: 40px;
+   height: 40px;
+   flex: none
+  }
+
+  .brand-name {
+   font-family: var(--serif);
+   font-size: 21px;
+   font-weight: 700;
+   line-height: 1;
+   color: var(--anggur);
+   letter-spacing: -.2px
+  }
+
+  .brand-name span {
+   color: var(--delima)
+  }
+
+  .brand-sub {
+   display: block;
+   font-size: 11.5px;
+   color: var(--abu);
+   margin-top: 4px
+  }
+
+  .cart-btn {
+   position: relative;
+   width: 46px;
+   height: 46px;
+   border-radius: 50%;
+   display: grid;
+   place-items: center;
+   background: #fff;
+   border: 1px solid var(--garis);
+   color: var(--delima)
+  }
+
+  .cart-btn svg {
+   width: 22px;
+   height: 22px
+  }
+
+  .badge {
+   position: absolute;
+   top: -4px;
+   right: -4px;
+   min-width: 21px;
+   height: 21px;
+   padding: 0 5px;
+   border-radius: 11px;
+   background: var(--delima);
+   color: #fff;
+   font-size: 11px;
+   font-weight: 700;
+   display: grid;
+   place-items: center;
+   border: 2px solid var(--mawar);
+   transform: scale(0);
+   transition: transform .25s
+  }
+
+  .badge.show {
+   transform: scale(1)
+  }
+
+  .bump {
+   animation: bump .45s
+  }
+
+  @keyframes bump {
+   40% {
+    transform: scale(1.18)
+   }
+  }
+
+  /* ===== Hero: pita merah sebagai elemen utama ===== */
+  .hero {
+   position: relative;
+   background: var(--delima);
+   color: #fff;
+   overflow: hidden;
+   padding: 34px 0 0
+  }
+
+  .hero::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   height: 70px;
+   background: var(--mawar);
+   border-radius: 50% 50% 0 0/100% 100% 0 0
+  }
+
+  .ribbon {
+   position: absolute;
+   inset: 0;
+   pointer-events: none
+  }
+
+  .ribbon path {
+   fill: none;
+   stroke-linecap: round
+  }
+
+  .hero-inner {
+   position: relative;
+   z-index: 1;
+   display: grid;
+   gap: 6px
+  }
+
+  .hero-kicker {
+   font-size: 13.5px;
+   color: #FFD3DC;
+   font-weight: 500
+  }
+
+  .hero h1 {
+   font-family: var(--serif);
+   font-weight: 600;
+   font-size: clamp(34px, 9vw, 58px);
+   line-height: 1.02;
+   letter-spacing: -1px;
+   max-width: 12ch
+  }
+
+  .hero p {
+   color: #FFE4EA;
+   font-size: 15px;
+   max-width: 34ch;
+   margin-top: 8px
+  }
+
+  .hero-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin-top: 18px
+  }
+
+  .btn {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   height: 50px;
+   padding: 0 24px;
+   border-radius: 99px;
+   font-weight: 600;
+   font-size: 15px;
+   text-decoration: none;
+   transition: transform .15s, background .2s
+  }
+
+  .btn:active {
+   transform: scale(.97)
+  }
+
+  .btn-putih {
+   background: #fff;
+   color: var(--delima)
+  }
+
+  .btn-garis {
+   border: 1.5px solid rgba(255, 255, 255, .55);
+   color: #fff
+  }
+
+  .btn-merah {
+   background: var(--delima);
+   color: #fff
+  }
+
+  .btn-merah:hover {
+   background: var(--delima-tua)
+  }
+
+  .btn-wa {
+   background: #1FA855;
+   color: #fff
+  }
+
+  .hero-art {
+   position: relative;
+   z-index: 2;
+   margin: 6px auto -6px;
+   width: min(330px, 88%)
+  }
+
+  .hero-art svg {
+   width: 100%;
+   height: auto;
+   filter: drop-shadow(0 18px 24px rgba(75, 15, 31, .28))
+  }
+
+  /* ===== Info singkat ===== */
+  .perks {
+   display: flex;
+   gap: 10px;
+   overflow-x: auto;
+   padding: 18px 18px 4px;
+   scrollbar-width: none;
+   max-width: 1120px;
+   margin: 0 auto
+  }
+
+  .perks::-webkit-scrollbar {
+   display: none
+  }
+
+  .perk {
+   flex: none;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   background: #fff;
+   border: 1px solid var(--garis);
+   border-radius: 16px;
+   padding: 10px 14px 10px 10px
+  }
+
+  .perk i {
+   width: 34px;
+   height: 34px;
+   border-radius: 10px;
+   background: var(--kelopak-2);
+   display: grid;
+   place-items: center;
+   color: var(--delima)
+  }
+
+  .perk i svg {
+   width: 18px;
+   height: 18px
+  }
+
+  .perk b {
+   display: block;
+   font-size: 13px
+  }
+
+  .perk small {
+   font-size: 12px;
+   color: var(--abu)
+  }
+
+  /* ===== Katalog ===== */
+  section {
+   scroll-margin-top: 72px
+  }
+
+  .sec {
+   padding: 30px 0 10px
+  }
+
+  .sec-head {
+   display: flex;
+   align-items: flex-end;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 14px
+  }
+
+  .sec h2 {
+   font-family: var(--serif);
+   font-weight: 600;
+   font-size: 28px;
+   line-height: 1.1;
+   letter-spacing: -.4px
+  }
+
+  .sec-head small {
+   color: var(--abu);
+   font-size: 13px;
+   white-space: nowrap
+  }
+
+  .search {
+   position: relative;
+   margin-bottom: 12px
+  }
+
+  .search svg {
+   position: absolute;
+   left: 15px;
+   top: 50%;
+   transform: translateY(-50%);
+   width: 18px;
+   height: 18px;
+   color: var(--abu)
+  }
+
+  .search input {
+   width: 100%;
+   height: 48px;
+   border-radius: 14px;
+   border: 1px solid var(--garis);
+   background: #fff;
+   padding: 0 16px 0 44px;
+   font-size: 15px
+  }
+
+  .search input::placeholder {
+   color: #B88E98
+  }
+
+  .search input:focus {
+   outline: none;
+   border-color: var(--jambu);
+   box-shadow: 0 0 0 3px rgba(239, 111, 142, .18)
+  }
+
+  .chips {
+   display: flex;
+   gap: 8px;
+   overflow-x: auto;
+   margin: 0 -18px 18px;
+   padding: 2px 18px;
+   scrollbar-width: none
+  }
+
+  .chips::-webkit-scrollbar {
+   display: none
+  }
+
+  .chip {
+   flex: none;
+   height: 38px;
+   padding: 0 16px;
+   border-radius: 99px;
+   border: 1px solid var(--garis);
+   background: #fff;
+   font-size: 13.5px;
+   font-weight: 500;
+   color: var(--anggur);
+   transition: background .2s, color .2s
+  }
+
+  .chip.active {
+   background: var(--anggur);
+   border-color: var(--anggur);
+   color: #fff
+  }
+
+  .grid {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 22px 12px
+  }
+
+  .card {
+   cursor: pointer;
+   border-radius: 18px
+  }
+
+  .thumb {
+   position: relative;
+   border-radius: 18px;
+   overflow: hidden;
+   aspect-ratio: 1/1
+  }
+
+  .thumb svg {
+   width: 100%;
+   height: 100%
+  }
+
+  .tag {
+   position: absolute;
+   top: 10px;
+   left: 10px;
+   font-size: 11.5px;
+   font-weight: 600;
+   padding: 4px 10px;
+   border-radius: 99px;
+   background: #fff;
+   color: var(--delima)
+  }
+
+  .tag.hot {
+   background: var(--delima);
+   color: #fff
+  }
+
+  .card-cat {
+   display: block;
+   font-size: 12px;
+   color: var(--abu);
+   margin: 10px 2px 2px
+  }
+
+  .card h3 {
+   font-size: 14.5px;
+   font-weight: 600;
+   line-height: 1.3;
+   margin: 0 2px;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden
+  }
+
+  .card {
+   display: flex;
+   flex-direction: column
+  }
+
+  .card-price {
+   margin-top: auto !important;
+   padding-top: 8px
+  }
+
+  .card-isi {
+   list-style: none;
+   margin: 6px 2px 0;
+   display: grid;
+   gap: 2px
+  }
+
+  .card-isi li {
+   font-size: 12px;
+   color: var(--abu);
+   line-height: 1.35;
+   display: flex;
+   gap: 6px
+  }
+
+  .card-isi li::before {
+   content: "";
+   flex: none;
+   width: 5px;
+   height: 5px;
+   border-radius: 50%;
+   background: var(--jambu);
+   margin-top: 5px
+  }
+
+  .card-isi .more {
+   color: var(--delima);
+   font-weight: 600
+  }
+
+  .card-isi .more::before {
+   display: none
+  }
+
+  .card-price {
+   display: block;
+   font-size: 15.5px;
+   color: var(--delima);
+   font-weight: 700;
+   margin: 8px 2px 0
+  }
+
+  .card-foot {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   margin: 8px 2px 0
+  }
+
+  .buy {
+   flex: 1;
+   height: 38px;
+   border-radius: 99px;
+   background: var(--anggur);
+   color: #fff;
+   font-size: 13.5px;
+   font-weight: 600;
+   transition: transform .15s
+  }
+
+  .buy:active {
+   transform: scale(.96)
+  }
+
+  .add {
+   width: 38px;
+   height: 38px;
+   border-radius: 50%;
+   background: var(--delima);
+   color: #fff;
+   display: grid;
+   place-items: center;
+   flex: none;
+   transition: transform .15s
+  }
+
+  .add:active {
+   transform: scale(.88)
+  }
+
+  .add svg {
+   width: 18px;
+   height: 18px
+  }
+
+  .empty {
+   text-align: center;
+   padding: 40px 10px;
+   color: var(--abu)
+  }
+
+  .empty b {
+   display: block;
+   color: var(--anggur);
+   font-size: 16px;
+   margin-bottom: 4px
+  }
+
+  /* ===== Cara pesan ===== */
+  .steps {
+   display: grid;
+   gap: 10px;
+   counter-reset: s
+  }
+
+  .step {
+   display: flex;
+   gap: 14px;
+   align-items: flex-start;
+   background: #fff;
+   border: 1px solid var(--garis);
+   border-radius: 18px;
+   padding: 16px
+  }
+
+  .step::before {
+   counter-increment: s;
+   content: counter(s);
+   flex: none;
+   width: 34px;
+   height: 34px;
+   border-radius: 50%;
+   background: var(--kelopak);
+   color: var(--delima);
+   font-family: var(--serif);
+   font-weight: 700;
+   font-size: 17px;
+   display: grid;
+   place-items: center
+  }
+
+  .step b {
+   display: block;
+   font-size: 15px
+  }
+
+  .step span {
+   font-size: 13.5px;
+   color: var(--abu)
+  }
+
+  /* ===== Lokasi ===== */
+  .pickup {
+   background: var(--anggur);
+   color: #fff;
+   border-radius: 24px;
+   padding: 24px 20px;
+   display: grid;
+   gap: 16px;
+   position: relative;
+   overflow: hidden
+  }
+
+  .pickup h2 {
+   font-family: var(--serif);
+   font-weight: 600;
+   font-size: 26px;
+   line-height: 1.1
+  }
+
+  .pickup p {
+   color: #F6CFD8;
+   font-size: 14px
+  }
+
+  .pickup dl {
+   display: grid;
+   gap: 12px
+  }
+
+  .pickup dt {
+   font-size: 12.5px;
+   color: #E7A9B8
+  }
+
+  .pickup dd {
+   font-size: 15px;
+   font-weight: 500
+  }
+
+  .pickup .acts {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px
+  }
+
+  .pickup .btn-garis {
+   border-color: rgba(255, 255, 255, .4)
+  }
+
+  footer {
+   padding: 34px 0 120px;
+   text-align: center;
+   color: var(--abu);
+   font-size: 13px
+  }
+
+  footer .brand {
+   justify-content: center;
+   margin-bottom: 10px
+  }
+
+  footer a {
+   color: var(--delima);
+   font-weight: 600;
+   text-decoration: none
+  }
+
+  /* ===== Bar keranjang melayang ===== */
+  .float-cart {
+   position: fixed;
+   left: 12px;
+   right: 12px;
+   bottom: calc(12px + env(safe-area-inset-bottom));
+   z-index: 25;
+   max-width: 520px;
+   margin: 0 auto;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   background: var(--delima);
+   color: #fff;
+   border-radius: 18px;
+   padding: 12px 12px 12px 18px;
+   box-shadow: 0 14px 30px rgba(158, 11, 36, .35);
+   transform: translateY(160%);
+   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+   width: calc(100% - 24px)
+  }
+
+  .float-cart:not(.show) {
+   visibility: hidden;
+   transition: transform .35s, visibility 0s .35s
+  }
+
+  .float-cart.show {
+   transform: translateY(0)
+  }
+
+  .float-cart small {
+   display: block;
+   font-size: 12px;
+   color: #FFD3DC
+  }
+
+  .float-cart b {
+   font-size: 16px
+  }
+
+  .float-cart .btn {
+   height: 44px;
+   padding: 0 18px;
+   font-size: 14px
+  }
+
+  /* ===== Sheet (detail & keranjang) ===== */
+  .overlay {
+   position: fixed;
+   inset: 0;
+   z-index: 40;
+   background: rgba(75, 15, 31, .45);
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity .3s
+  }
+
+  .overlay.show {
+   opacity: 1;
+   pointer-events: auto
+  }
+
+  .sheet {
+   position: fixed;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   z-index: 50;
+   background: #fff;
+   border-radius: 26px 26px 0 0;
+   max-height: 92vh;
+   max-height: 92dvh;
+   display: flex;
+   flex-direction: column;
+   transform: translateY(105%);
+   visibility: hidden;
+   transition: transform .38s cubic-bezier(.2, .8, .2, 1), visibility 0s .38s
+  }
+
+  .sheet.open {
+   transform: translateY(0);
+   visibility: visible;
+   transition: transform .38s cubic-bezier(.2, .8, .2, 1)
+  }
+
+  .handle {
+   width: 42px;
+   height: 5px;
+   border-radius: 3px;
+   background: var(--garis);
+   margin: 10px auto 0;
+   flex: none
+  }
+
+  .sheet-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 10px 18px 8px;
+   flex: none
+  }
+
+  .sheet-head h2 {
+   font-family: var(--serif);
+   font-weight: 600;
+   font-size: 22px
+  }
+
+  .x {
+   width: 38px;
+   height: 38px;
+   border-radius: 50%;
+   background: var(--kelopak-2);
+   display: grid;
+   place-items: center;
+   color: var(--anggur)
+  }
+
+  .x svg {
+   width: 18px;
+   height: 18px
+  }
+
+  .sheet-body {
+   overflow-y: auto;
+   padding: 4px 18px 18px;
+   flex: 1;
+   overscroll-behavior: contain
+  }
+
+  .sheet-foot {
+   flex: none;
+   border-top: 1px solid var(--garis);
+   padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   background: #fff
+  }
+
+  /* detail */
+  .d-art {
+   border-radius: 20px;
+   overflow: hidden;
+   aspect-ratio: 4/3;
+   margin-bottom: 14px
+  }
+
+  .d-art svg {
+   width: 100%;
+   height: 100%
+  }
+
+  .d-title {
+   font-family: var(--serif);
+   font-weight: 600;
+   font-size: 26px;
+   line-height: 1.1;
+   margin: 2px 0 6px
+  }
+
+  .d-price {
+   font-size: 20px;
+   font-weight: 700;
+   color: var(--delima)
+  }
+
+  .d-desc {
+   color: var(--abu);
+   margin: 10px 0 16px;
+   max-width: 60ch
+  }
+
+  .d-sub {
+   font-size: 14px;
+   font-weight: 700;
+   margin-bottom: 8px
+  }
+
+  .d-items {
+   list-style: none;
+   display: grid;
+   gap: 7px
+  }
+
+  .d-items li {
+   display: flex;
+   gap: 10px;
+   align-items: flex-start;
+   font-size: 14.5px
+  }
+
+  .d-items li::before {
+   content: "";
+   flex: none;
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: var(--jambu);
+   margin-top: 8px
+  }
+
+  .d-note {
+   margin-top: 16px;
+   font-size: 13px;
+   color: var(--abu);
+   background: var(--kelopak-2);
+   border-radius: 12px;
+   padding: 10px 12px
+  }
+
+  .qty {
+   display: inline-flex;
+   align-items: center;
+   border: 1px solid var(--garis);
+   border-radius: 99px;
+   flex: none
+  }
+
+  .qty button {
+   width: 36px;
+   height: 36px;
+   display: grid;
+   place-items: center;
+   color: var(--delima);
+   font-size: 18px;
+   font-weight: 600
+  }
+
+  .qty span {
+   min-width: 26px;
+   text-align: center;
+   font-weight: 700;
+   font-size: 14.5px
+  }
+
+  .sheet-foot .btn {
+   flex: 1;
+   height: 50px
+  }
+
+  /* keranjang */
+  .c-item {
+   display: flex;
+   gap: 12px;
+   padding: 12px 0;
+   border-bottom: 1px solid var(--kelopak-2)
+  }
+
+  .c-thumb {
+   width: 68px;
+   height: 68px;
+   border-radius: 14px;
+   overflow: hidden;
+   flex: none
+  }
+
+  .c-thumb svg {
+   width: 100%;
+   height: 100%
+  }
+
+  .c-info {
+   flex: 1;
+   min-width: 0
+  }
+
+  .c-info b {
+   display: block;
+   font-size: 14.5px;
+   line-height: 1.3
+  }
+
+  .c-info small {
+   color: var(--abu);
+   font-size: 12.5px
+  }
+
+  .c-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin-top: 8px;
+   gap: 8px
+  }
+
+  .c-row strong {
+   color: var(--delima);
+   font-size: 14.5px
+  }
+
+  .c-row .qty button {
+   width: 32px;
+   height: 32px
+  }
+
+  .del {
+   font-size: 12.5px;
+   color: var(--abu);
+   text-decoration: underline;
+   padding: 4px 0
+  }
+
+  .c-empty {
+   text-align: center;
+   padding: 30px 10px 40px
+  }
+
+  .c-empty svg {
+   width: 120px;
+   height: 120px;
+   margin: 0 auto 10px
+  }
+
+  .c-empty b {
+   display: block;
+   font-size: 17px;
+   margin-bottom: 4px
+  }
+
+  .c-empty p {
+   color: var(--abu);
+   font-size: 14px;
+   margin-bottom: 18px
+  }
+
+  .pick-box {
+   margin: 18px 0 6px;
+   background: var(--kelopak-2);
+   border-radius: 16px;
+   padding: 14px;
+   display: flex;
+   gap: 12px
+  }
+
+  .pick-box i {
+   width: 36px;
+   height: 36px;
+   border-radius: 10px;
+   background: #fff;
+   display: grid;
+   place-items: center;
+   color: var(--delima);
+   flex: none
+  }
+
+  .pick-box i svg {
+   width: 19px;
+   height: 19px
+  }
+
+  .pick-box b {
+   display: block;
+   font-size: 14.5px
+  }
+
+  .pick-box span {
+   font-size: 13px;
+   color: var(--abu)
+  }
+
+  .form {
+   display: grid;
+   gap: 12px;
+   margin-top: 14px
+  }
+
+  .form h3 {
+   font-size: 15px;
+   font-weight: 700;
+   margin-top: 4px
+  }
+
+  .field label {
+   display: block;
+   font-size: 13px;
+   font-weight: 600;
+   margin-bottom: 5px
+  }
+
+  .field label em {
+   font-style: normal;
+   color: var(--delima)
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+   width: 100%;
+   height: 48px;
+   border: 1px solid var(--garis);
+   border-radius: 12px;
+   padding: 0 14px;
+   background: #fff;
+   font-size: 15px
+  }
+
+  .field textarea {
+   height: 84px;
+   padding: 12px 14px;
+   resize: vertical
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+   outline: none;
+   border-color: var(--jambu);
+   box-shadow: 0 0 0 3px rgba(239, 111, 142, .18)
+  }
+
+  .field.err input,
+  .field.err select {
+   border-color: var(--delima)
+  }
+
+  .field .msg {
+   display: none;
+   font-size: 12.5px;
+   color: var(--delima);
+   margin-top: 4px
+  }
+
+  .field.err .msg {
+   display: block
+  }
+
+  .row2 {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 10px
+  }
+
+  .sum {
+   flex: 1
+  }
+
+  .sum small {
+   display: block;
+   font-size: 12px;
+   color: var(--abu)
+  }
+
+  .sum b {
+   font-size: 18px;
+   color: var(--anggur)
+  }
+
+  .cart-foot .btn {
+   flex: none;
+   padding: 0 18px
+  }
+
+  .o-prod {
+   display: flex;
+   gap: 12px;
+   align-items: center;
+   padding: 4px 0 14px;
+   border-bottom: 1px solid var(--kelopak-2)
+  }
+
+  .o-prod .c-thumb {
+   width: 76px;
+   height: 76px
+  }
+
+  .o-prod b {
+   display: block;
+   font-size: 15px;
+   line-height: 1.3
+  }
+
+  .o-prod small {
+   display: block;
+   color: var(--abu);
+   font-size: 12.5px
+  }
+
+  .o-prod .qty {
+   margin-top: 8px
+  }
+
+  /* toast */
+  .toast {
+   position: fixed;
+   top: 76px;
+   left: 50%;
+   z-index: 60;
+   transform: translate(-50%, -20px);
+   opacity: 0;
+   background: var(--anggur);
+   color: #fff;
+   font-size: 13.5px;
+   font-weight: 500;
+   padding: 11px 18px;
+   border-radius: 99px;
+   transition: all .3s;
+   pointer-events: none;
+   max-width: calc(100% - 32px);
+   text-align: center
+  }
+
+  .toast.show {
+   opacity: 1;
+   transform: translate(-50%, 0)
+  }
+
+  /* ===== Tablet & desktop ===== */
+  @media (min-width:640px) {
+   .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 18px
+   }
+
+   .steps {
+    grid-template-columns: repeat(2, 1fr)
+   }
+  }
+
+  @media (min-width:880px) {
+   .hero {
+    padding-top: 56px
+   }
+
+   .hero-inner {
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    padding-bottom: 64px
+   }
+
+   .hero::after {
+    height: 56px
+   }
+
+   .hero-art {
+    margin: 0 0 -40px;
+    width: 100%;
+    max-width: 400px;
+    justify-self: end
+   }
+
+   .grid {
+    grid-template-columns: repeat(4, 1fr)
+   }
+
+   .steps {
+    grid-template-columns: repeat(4, 1fr)
+   }
+
+   .step {
+    flex-direction: column
+   }
+
+   .pickup {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    padding: 34px
+   }
+
+   .chips {
+    margin: 0 0 20px;
+    padding: 2px 0;
+    flex-wrap: wrap
+   }
+
+   .sheet {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: min(500px, 92vw);
+    max-height: 88vh;
+    border-radius: 26px;
+    transform: translate(-50%, -46%);
+    opacity: 0;
+    transition: transform .3s, opacity .3s, visibility 0s .3s
+   }
+
+   .sheet.open {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: transform .3s, opacity .3s
+   }
+
+   #cartSheet {
+    left: auto;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 440px;
+    max-height: none;
+    height: 100vh;
+    border-radius: 26px 0 0 26px;
+    transform: translateX(105%);
+    opacity: 1
+   }
+
+   #cartSheet.open {
+    transform: translateX(0)
+   }
+
+   .handle {
+    display: none
+   }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+
+   *,
+   *::before,
+   *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important
+   }
+  }
+ </style>
+</head>
+
+<body>
+
+ <!-- ===== Header ===== -->
+ <header class="top">
+  <div class="wrap">
+   <a class="brand" href="#" aria-label="Bingkisan Kita, ke atas">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+     <defs>
+      <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+       <stop stop-color="#EF6F8E" />
+       <stop offset=".55" stop-color="#C8102E" />
+       <stop offset="1" stop-color="#9E0B24" />
+      </linearGradient>
+     </defs>
+     <rect width="48" height="48" rx="14" fill="url(#lg1)" />
+     <rect x="12" y="23" width="24" height="15" rx="2.5" fill="#fff" />
+     <rect x="10" y="18" width="28" height="7" rx="2" fill="#FBD9E0" />
+     <rect x="22" y="18" width="4" height="20" fill="#C8102E" />
+     <path d="M24 18c-1.5-5-9-7-9-2.6 0 3.2 5.5 3.6 9 2.6z M24 18c1.5-5 9-7 9-2.6 0 3.2-5.5 3.6-9 2.6z" fill="#fff" />
+     <circle cx="24" cy="18" r="2.2" fill="#FBD9E0" />
+    </svg>
+    <span><span class="brand-name">Bingkisan <span>Kita</span></span><span class="brand-sub">Parcel &
+      hampers</span></span>
+   </a>
+   <button class="cart-btn" data-cart aria-label="Buka keranjang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+     stroke-linejoin="round">
+     <path d="M6 7h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" />
+     <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+    </svg>
+    <span class="badge" id="badge">0</span>
+   </button>
+  </div>
+ </header>
+
+ <main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+   <svg class="ribbon" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-40 120 C 80 60, 140 220, 260 160 S 420 60, 460 140" stroke="#E0344F" stroke-width="34" />
+    <path d="M-40 120 C 80 60, 140 220, 260 160 S 420 60, 460 140" stroke="#EF6F8E" stroke-width="2" opacity=".55"
+     stroke-dasharray="2 10" />
+    <path d="M-60 360 C 60 300, 180 420, 300 350 S 440 300, 480 330" stroke="#B30D28" stroke-width="26" />
+   </svg>
+   <div class="wrap hero-inner">
+    <div>
+     <p class="hero-kicker">Parcel siap ambil, dirangkai rapi dengan tangan</p>
+     <h1 id="heroTitle">Bingkisan yang bikin orang tersayang tersenyum</h1>
+     <p>Pilih parcel di katalog, masukkan ke keranjang, lalu kirim pesanan lewat WhatsApp. Ambil di toko sesuai jadwal
+      Anda.</p>
+     <div class="hero-actions">
+      <a class="btn btn-putih" href="#katalog">Lihat katalog</a>
+      <a class="btn btn-garis" href="#cara-pesan">Cara pesan</a>
+     </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+   </div>
+  </section>
+
+  <div class="perks" aria-label="Keunggulan">
+   <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      <path d="M9 21v-6h6v6" />
+     </svg></i>
+    <div><b>Ambil di tempat</b><small>Tanpa ongkir</small></div>
+   </div>
+   <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+     </svg></i>
+    <div><b>Bisa custom</b><small>Isi & kartu ucapan</small></div>
+   </div>
+   <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" />
+     </svg></i>
+    <div><b>Pesan via WhatsApp</b><small>Cepat & mudah</small></div>
+   </div>
+  </div>
+
+  <!-- ===== Katalog ===== -->
+  <section class="sec" id="katalog" aria-labelledby="katTitle">
+   <div class="wrap">
+    <div class="sec-head">
+     <h2 id="katTitle">Katalog parcel</h2><small id="resultCount"></small>
+    </div>
+    <label class="search"><span class="sr">Cari parcel</span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+     </svg>
+     <input id="search" type="search" placeholder="Cari parcel, misalnya kurma atau buah" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="tablist" aria-label="Kategori"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><b>Parcel tidak ditemukan</b><span id="emptyMsg">Coba kata lain atau pilih
+      kategori Semua.</span></div>
+   </div>
+  </section>
+
+  <!-- ===== Cara pesan ===== -->
+  <section class="sec" id="cara-pesan" aria-labelledby="caraTitle">
+   <div class="wrap">
+    <div class="sec-head">
+     <h2 id="caraTitle">Cara pesan</h2>
+    </div>
+    <div class="steps">
+     <div class="step">
+      <div><b>Pilih parcel</b><span>Ketuk produk untuk melihat isinya, lalu tambahkan ke keranjang.</span></div>
+     </div>
+     <div class="step">
+      <div><b>Isi data pengambilan</b><span>Tulis nama, nomor HP, serta tanggal dan jam Anda akan mengambil.</span>
+      </div>
+     </div>
+     <div class="step">
+      <div><b>Kirim lewat WhatsApp</b><span>Pesanan terkirim otomatis. Kami konfirmasi stok dan cara pembayaran.</span>
+      </div>
+     </div>
+     <div class="step">
+      <div><b>Ambil di toko</b><span>Datang sesuai jadwal. Parcel sudah siap dan terbungkus rapi.</span></div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ===== Lokasi ===== -->
+  <section class="sec" id="lokasi" aria-labelledby="lokTitle">
+   <div class="wrap">
+    <div class="pickup">
+     <div>
+      <h2 id="lokTitle">Ambil di toko kami</h2>
+      <p>Semua pesanan diambil langsung di toko, jadi tidak ada ongkir. Perlu dikirim? Tanyakan lewat WhatsApp.</p>
+     </div>
+     <div>
+      <dl>
+       <div>
+        <dt>Alamat</dt>
+        <dd id="storeAddress"></dd>
+       </div>
+       <div>
+        <dt>Jam buka</dt>
+        <dd id="storeHours"></dd>
+       </div>
+      </dl>
+      <div class="acts" style="margin-top:16px">
+       <a class="btn btn-putih" id="mapsLink" target="_blank" rel="noopener">Buka Google Maps</a>
+       <a class="btn btn-garis" id="waLink" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <footer>
+  <div class="wrap">
+   <a class="brand" href="#" id="footBrand"></a>
+   <p>WhatsApp <a id="waFoot" target="_blank" rel="noopener"></a></p>
+   <p style="margin-top:6px">Website demo. Gambar produk masih ilustrasi.</p>
+   <p style="margin-top:6px">© <span id="yr"></span> Bingkisan Kita</p>
+  </div>
+ </footer>
+
+ <!-- ===== Bar keranjang ===== -->
+ <div class="float-cart" id="floatCart" aria-hidden="true">
+  <div><small id="fcCount">0 barang</small><b id="fcTotal">Rp 0</b></div>
+  <button class="btn btn-putih" data-cart tabindex="-1">Lihat keranjang</button>
+ </div>
+
+ <div class="overlay" id="overlay"></div>
+
+ <!-- ===== Sheet detail ===== -->
+ <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="Detail produk">
+  <div class="handle"></div>
+  <div class="sheet-head">
+   <h2>Detail parcel</h2><button class="x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg></button>
+  </div>
+  <div class="sheet-body" id="detailBody"></div>
+  <div class="sheet-foot">
+   <div class="qty"><button id="dMinus" aria-label="Kurangi">−</button><span id="dQty">1</span><button id="dPlus"
+     aria-label="Tambah">+</button></div>
+   <button class="btn btn-merah" id="dAdd">Tambah ke keranjang</button>
+  </div>
+ </div>
+
+ <!-- ===== Sheet keranjang ===== -->
+ <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-label="Keranjang">
+  <div class="handle"></div>
+  <div class="sheet-head">
+   <h2>Keranjang</h2><button class="x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg></button>
+  </div>
+  <div class="sheet-body">
+   <div class="c-empty" id="cartEmpty">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+     <circle cx="60" cy="60" r="56" fill="#FDE8EC" />
+     <rect x="32" y="52" width="56" height="40" rx="5" fill="#FBD9E0" />
+     <rect x="28" y="42" width="64" height="14" rx="4" fill="#EF6F8E" />
+     <rect x="55" y="42" width="10" height="50" fill="#C8102E" />
+     <path d="M60 42c-4-10-18-12-18-4 0 6 11 7 18 4zM60 42c4-10 18-12 18-4 0 6-11 7-18 4z" fill="#C8102E" />
+    </svg>
+    <b>Keranjang masih kosong</b>
+    <p>Pilih parcel dari katalog untuk mulai memesan.</p>
+    <a class="btn btn-merah" href="#katalog" data-close>Lihat katalog</a>
+   </div>
+   <div id="cartFilled" hidden>
+    <div id="cartItems"></div>
+    <div class="pick-box">
+     <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round">
+       <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+       <path d="M9 21v-6h6v6" />
+      </svg></i>
+     <div><b>Ambil di tempat, tanpa ongkir</b><span class="js-addr"></span></div>
+    </div>
+    <form class="form" id="checkoutForm" novalidate>
+     <h3>Data pengambilan</h3>
+     <div class="field" id="fName"><label for="name">Nama <em>*</em></label><input id="name" autocomplete="name"
+       placeholder="Nama pemesan">
+      <div class="msg">Isi nama pemesan.</div>
+     </div>
+     <div class="field" id="fPhone"><label for="phone">Nomor WhatsApp <em>*</em></label><input id="phone" type="tel"
+       inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx">
+      <div class="msg">Isi nomor HP yang benar (10–14 angka).</div>
+     </div>
+     <div class="row2">
+      <div class="field" id="fDate"><label for="date">Tanggal ambil <em>*</em></label><input id="date" type="date">
+       <div class="msg">Pilih tanggal, minimal besok.</div>
+      </div>
+      <div class="field" id="fTime"><label for="time">Jam ambil <em>*</em></label>
+       <select id="time">
+        <option value="">Pilih jam</option>
+        <option>08.00–10.00</option>
+        <option>10.00–12.00</option>
+        <option>13.00–15.00</option>
+        <option>15.00–17.00</option>
+       </select>
+       <div class="msg">Pilih jam ambil.</div>
+      </div>
+     </div>
+     <div class="field"><label for="note">Catatan atau kartu ucapan</label><textarea id="note" maxlength="300"
+       placeholder="Contoh: kartu ucapan “Selamat Hari Raya, keluarga Pak Budi”"></textarea></div>
+    </form>
+   </div>
+  </div>
+  <div class="sheet-foot cart-foot" id="cartFoot" hidden>
+   <div class="sum"><small>Total belanja</small><b id="cartTotal">Rp 0</b></div>
+   <button class="btn btn-wa" type="submit" form="checkoutForm">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+     <path
+      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" />
+    </svg>
+    Pesan via WhatsApp
+   </button>
+  </div>
+ </div>
+
+
+ <!-- ===== Sheet pesan langsung ===== -->
+ <div class="sheet" id="orderSheet" role="dialog" aria-modal="true" aria-label="Pesan langsung">
+  <div class="handle"></div>
+  <div class="sheet-head">
+   <h2>Pesan langsung</h2><button class="x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg></button>
+  </div>
+  <div class="sheet-body">
+   <div class="o-prod" id="oProd"></div>
+   <div class="pick-box">
+    <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      <path d="M9 21v-6h6v6" />
+     </svg></i>
+    <div><b>Ambil di tempat, tanpa ongkir</b><span class="js-addr"></span></div>
+   </div>
+   <form class="form" id="orderForm" novalidate>
+    <h3>Data pengambilan</h3>
+    <div class="field" id="ofName"><label for="oname">Nama <em>*</em></label><input id="oname" autocomplete="name"
+      placeholder="Nama pemesan">
+     <div class="msg">Isi nama pemesan.</div>
+    </div>
+    <div class="field" id="ofPhone"><label for="ophone">Nomor WhatsApp <em>*</em></label><input id="ophone" type="tel"
+      inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx">
+     <div class="msg">Isi nomor HP yang benar (10–14 angka).</div>
+    </div>
+    <div class="row2">
+     <div class="field" id="ofDate"><label for="odate">Tanggal ambil <em>*</em></label><input id="odate" type="date">
+      <div class="msg">Pilih tanggal, minimal besok.</div>
+     </div>
+     <div class="field" id="ofTime"><label for="otime">Jam ambil <em>*</em></label>
+      <select id="otime">
+       <option value="">Pilih jam</option>
+       <option>08.00–10.00</option>
+       <option>10.00–12.00</option>
+       <option>13.00–15.00</option>
+       <option>15.00–17.00</option>
+      </select>
+      <div class="msg">Pilih jam ambil.</div>
+     </div>
+    </div>
+    <div class="field"><label for="onote">Catatan atau kartu ucapan</label><textarea id="onote" maxlength="300"
+      placeholder="Contoh: kartu ucapan “Selamat Hari Raya, keluarga Pak Budi”"></textarea></div>
+   </form>
+  </div>
+  <div class="sheet-foot cart-foot">
+   <div class="sum"><small>Total</small><b id="oTotal">Rp 0</b></div>
+   <button class="btn btn-wa" type="submit" form="orderForm"><svg viewBox="0 0 24 24" width="18" height="18"
+     fill="currentColor" aria-hidden="true">
+     <path
+      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" />
+    </svg>
+    Pesan via WhatsApp
+   </button>
+  </div>
+ </div>
+
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+ <script>
+  /* ============================================================
+     PENGATURAN TOKO — ubah di sini
+     ============================================================ */
+  const STORE = {
+   wa: '6285896627178',               // format internasional, tanpa + dan 0 di depan
+   waDisplay: '0858-9662-7178',
+   address: 'Alamat toko (ganti dengan alamat asli)',
+   hours: 'Setiap hari, 08.00–17.00 WIB',
+   maps: 'https://www.google.com/maps/search/?api=1&query=Bingkisan+Kita'
+  };
+
+  const CATS = [
+   { id: 'all', label: 'Semua' },
+   { id: 'lebaran', label: 'Parcel Lebaran' },
+   { id: 'kue', label: 'Kue kering' },
+   { id: 'buah', label: 'Parcel buah' },
+   { id: 'snack', label: 'Snack' },
+   { id: 'sembako', label: 'Sembako' },
+   { id: 'hampers', label: 'Hampers' }
+  ];
+
+  /* Data produk demo. Nanti bisa diganti data dari dashboard admin. */
+  const PRODUCTS = [
+   {
+    id: 'p1', name: 'Parcel Lebaran Klasik', cat: 'lebaran', price: 250000, tag: '', art: 'basket',
+    c: { bg: '#FDE4E8', a: '#C8102E', b: '#EF6F8E', r: '#D6A85A' },
+    desc: 'Parcel keranjang rotan dengan isi favorit keluarga. Cocok untuk tetangga, saudara, dan rekan kerja.',
+    items: ['Sirup 460 ml', 'Biskuit kaleng 300 g', 'Wafer cokelat', 'Kacang mete 200 g', 'Teh celup premium', 'Keranjang rotan, plastik parcel, dan pita']
+   },
+   {
+    id: 'p2', name: 'Parcel Lebaran Premium', cat: 'lebaran', price: 485000, tag: 'Terlaris', art: 'basket',
+    c: { bg: '#FBD9E0', a: '#9E0B24', b: '#E0344F', r: '#D6A85A' },
+    desc: 'Isi lebih lengkap dengan kurma dan kue kaleng premium, dirangkai dalam keranjang besar.',
+    items: ['Kurma premium 500 g', 'Kue kaleng premium', 'Sirup 2 botol', 'Kacang mete dan almond', 'Cokelat batang', 'Teh dan kopi sachet', 'Keranjang besar dan kartu ucapan']
+   },
+   {
+    id: 'p3', name: 'Parcel Kue Kering Trio', cat: 'kue', price: 185000, tag: '', art: 'jars',
+    c: { bg: '#FFEFF2', a: '#C8102E', b: '#F5A3B5', r: '#D6A85A' },
+    desc: 'Tiga toples kue kering buatan rumahan di atas nampan kayu, diikat pita satin.',
+    items: ['Nastar 250 g', 'Kastengel 250 g', 'Putri salju 250 g', 'Nampan kayu dan pita satin']
+   },
+   {
+    id: 'p4', name: 'Parcel Buah Segar', cat: 'buah', price: 320000, tag: '', art: 'fruit',
+    c: { bg: '#FDE9EC', a: '#C8102E', b: '#EF6F8E', r: '#E0344F' },
+    desc: 'Buah segar pilihan yang dirangkai pada hari pengambilan supaya tetap segar.',
+    items: ['Apel fuji', 'Anggur merah', 'Jeruk mandarin', 'Pir', 'Kiwi', 'Keranjang rotan dan plastik bening']
+   },
+   {
+    id: 'p5', name: 'Parcel Snack Ceria', cat: 'snack', price: 135000, tag: 'Baru', art: 'box',
+    c: { bg: '#FFE8EE', a: '#E0344F', b: '#F9C5D1', r: '#9E0B24' },
+    desc: 'Kotak kado berisi aneka camilan. Pas untuk anak-anak dan hadiah ulang tahun.',
+    items: ['Keripik aneka rasa', 'Wafer dan biskuit', 'Cokelat mini', 'Permen dan jelly', 'Minuman kotak', 'Kotak kado dan pita']
+   },
+   {
+    id: 'p6', name: 'Hampers Rose Box', cat: 'hampers', price: 365000, tag: '', art: 'box',
+    c: { bg: '#FBE3E8', a: '#9E0B24', b: '#EF6F8E', r: '#D6A85A' },
+    desc: 'Hampers elegan dalam hard box, cocok untuk hadiah spesial dan ucapan terima kasih.',
+    items: ['Cokelat praline 12 pcs', 'Cookies butter', 'Mug keramik', 'Lilin aromaterapi mini', 'Kartu ucapan custom', 'Hard box dan bunga kering']
+   },
+   {
+    id: 'p7', name: 'Parcel Sembako Berkah', cat: 'sembako', price: 285000, tag: '', art: 'sembako',
+    c: { bg: '#FFF0F2', a: '#C8102E', b: '#F5A3B5', r: '#D6A85A' },
+    desc: 'Paket kebutuhan pokok untuk berbagi. Bisa dipesan dalam jumlah banyak.',
+    items: ['Beras premium 5 kg', 'Minyak goreng 2 L', 'Gula pasir 1 kg', 'Teh celup', 'Susu kental manis', 'Mi instan 5 bungkus']
+   },
+   {
+    id: 'p8', name: 'Hampers Mini Sweet', cat: 'hampers', price: 95000, tag: 'Hemat', art: 'box',
+    c: { bg: '#FFEAF0', a: '#EF6F8E', b: '#FDE4E8', r: '#C8102E' },
+    desc: 'Hampers kecil yang manis untuk teman, guru, atau souvenir acara.',
+    items: ['Cokelat mini', 'Cookies 100 g', 'Kartu ucapan', 'Kotak mini dan pita']
+   }
+  ];
+
+  /* ============================================================
+     ILUSTRASI PRODUK (SVG) — ganti dengan foto asli nanti
+     ============================================================ */
+  function bow(x, y, col) {
+   return `<g fill="${col}">
+  <path d="M${x} ${y}C${x - 10} ${y - 15} ${x - 30} ${y - 13} ${x - 27} ${y + 1}C${x - 25} ${y + 8} ${x - 10} ${y + 6} ${x} ${y}Z"/>
+  <path d="M${x} ${y}C${x + 10} ${y - 15} ${x + 30} ${y - 13} ${x + 27} ${y + 1}C${x + 25} ${y + 8} ${x + 10} ${y + 6} ${x} ${y}Z"/>
+  <path d="M${x - 2} ${y}L${x - 14} ${y + 22}L${x - 7} ${y + 19}L${x - 4} ${y + 25}Z"/>
+  <path d="M${x + 2} ${y}L${x + 14} ${y + 22}L${x + 7} ${y + 19}L${x + 4} ${y + 25}Z"/>
+  <circle cx="${x}" cy="${y}" r="5.5"/></g>`;
+  }
+  function spark(x, y, s, col) {
+   return `<path d="M${x} ${y - s}L${x + s * .28} ${y - s * .28}L${x + s} ${y}L${x + s * .28} ${y + s * .28}L${x} ${y + s}L${x - s * .28} ${y + s * .28}L${x - s} ${y}L${x - s * .28} ${y - s * .28}Z" fill="${col}"/>`;
+  }
+  const basketBody = `<path d="M44 108h112l-13 56a8 8 0 0 1-8 6H65a8 8 0 0 1-8-6z" fill="#E3AC74"/>
+  <path d="M49 126h102M53 144h94M57 160h86" stroke="#C4874E" stroke-width="3"/>
+  <path d="M74 110v58M100 110v60M126 110v58" stroke="#C4874E" stroke-width="2" opacity=".5"/>
+  <rect x="38" y="100" width="124" height="13" rx="6.5" fill="#CF9259"/>`;
+  const handle = `<path d="M52 104C52 38 148 38 148 104" fill="none" stroke="#C4874E" stroke-width="7" stroke-linecap="round"/>`;
+  const ART = {
+   basket: c => `${handle}
+   <rect x="58" y="56" width="20" height="54" rx="6" fill="${c.b}"/><rect x="63" y="46" width="10" height="12" rx="2" fill="${c.a}"/><rect x="58" y="74" width="20" height="14" fill="#fff" opacity=".55"/>
+   <rect x="82" y="62" width="40" height="48" rx="4" fill="${c.a}"/><rect x="82" y="74" width="40" height="7" fill="#fff" opacity=".45"/><rect x="88" y="88" width="28" height="3" rx="1.5" fill="#fff" opacity=".45"/>
+   <circle cx="136" cy="92" r="17" fill="${c.b}"/><circle cx="136" cy="92" r="10" fill="#fff" opacity=".35"/>
+   ${basketBody}${bow(100, 106, c.r)}`,
+   fruit: c => `${handle}
+   <g fill="#7B2E6E"><circle cx="112" cy="70" r="6"/><circle cx="122" cy="72" r="6"/><circle cx="117" cy="80" r="6"/><circle cx="107" cy="79" r="6"/><circle cx="113" cy="89" r="6"/></g>
+   <circle cx="72" cy="94" r="17" fill="#D92B3A"/><path d="M72 78c4-8 12-8 14-6-4 6-10 8-14 6z" fill="#6BA343"/><circle cx="66" cy="89" r="4" fill="#fff" opacity=".35"/>
+   <circle cx="100" cy="98" r="16" fill="#F2A23A"/><circle cx="95" cy="93" r="3.5" fill="#fff" opacity=".35"/>
+   <path d="M134 78c10 0 14 10 14 18 0 10-6 14-14 14s-14-4-14-14c0-8 4-18 14-18z" fill="#A9C94F"/>
+   ${basketBody}${bow(100, 106, c.r)}`,
+   box: c => `<rect x="52" y="92" width="96" height="76" rx="7" fill="${c.a}"/>
+   <rect x="52" y="92" width="96" height="10" fill="#000" opacity=".08"/>
+   <rect x="45" y="76" width="110" height="22" rx="6" fill="${c.b}"/>
+   <rect x="92" y="76" width="16" height="92" fill="${c.r}"/>
+   <g fill="#fff" opacity=".35"><circle cx="66" cy="120" r="3"/><circle cx="78" cy="148" r="3"/><circle cx="128" cy="118" r="3"/><circle cx="136" cy="150" r="3"/></g>
+   ${bow(100, 74, c.r)}
+   <g transform="rotate(-12 152 140)"><rect x="140" y="128" width="32" height="21" rx="3" fill="#fff"/><path d="M146 136h20M146 141h13" stroke="${c.a}" stroke-width="2"/></g>`,
+   jars: c => {
+    let s = '';
+    [42, 82, 122].forEach((x, i) => {
+     s += `<rect x="${x}" y="96" width="36" height="64" rx="9" fill="#fff" stroke="${c.b}" stroke-width="2.5"/>
+          <rect x="${x - 2}" y="86" width="40" height="13" rx="4" fill="${c.a}"/>`;
+     if (i === 0) s += `<g fill="#E9B872"><circle cx="${x + 11}" cy="124" r="6"/><circle cx="${x + 25}" cy="126" r="6"/><circle cx="${x + 13}" cy="142" r="6"/><circle cx="${x + 26}" cy="143" r="6"/></g><g fill="#C9823A"><circle cx="${x + 11}" cy="124" r="1.6"/><circle cx="${x + 25}" cy="126" r="1.6"/><circle cx="${x + 13}" cy="142" r="1.6"/><circle cx="${x + 26}" cy="143" r="1.6"/></g>`;
+     if (i === 1) s += `<g fill="#F1C77B"><rect x="${x + 6}" y="116" width="24" height="7" rx="3"/><rect x="${x + 6}" y="128" width="24" height="7" rx="3"/><rect x="${x + 6}" y="140" width="24" height="7" rx="3"/></g>`;
+     if (i === 2) s += `<g fill="#fff" stroke="#EFD9DE" stroke-width="2"><circle cx="${x + 11}" cy="124" r="6"/><circle cx="${x + 25}" cy="127" r="6"/><circle cx="${x + 12}" cy="142" r="6"/><circle cx="${x + 25}" cy="144" r="6"/></g>`;
+    });
+    return s + `<rect x="32" y="158" width="136" height="12" rx="6" fill="#E3AC74"/>${bow(100, 86, c.r)}`;
+   },
+   sembako: c => `<path d="M52 96c0-8 6-12 10-12h36c4 0 10 4 10 12l4 64a8 8 0 0 1-8 8H56a8 8 0 0 1-8-8z" fill="#F4E7D3"/>
+   <path d="M62 86h36" stroke="#C4874E" stroke-width="4" stroke-linecap="round"/>
+   <rect x="58" y="116" width="44" height="22" rx="3" fill="${c.a}"/>
+   <text x="80" y="131" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">BERAS</text>
+   <rect x="116" y="94" width="24" height="74" rx="7" fill="#F2C94C"/><rect x="122" y="82" width="12" height="14" rx="2" fill="${c.a}"/><rect x="116" y="120" width="24" height="18" fill="#fff" opacity=".6"/>
+   <rect x="142" y="126" width="24" height="42" rx="3" fill="${c.b}"/>
+   <rect x="40" y="166" width="130" height="8" rx="4" fill="${c.r}"/>${bow(80, 86, c.r)}`
+  };
+  function art(type, c, opts = {}) {
+   const bg = opts.hero ? '' :
+    `<rect width="200" height="200" fill="${c.bg}"/><circle cx="100" cy="114" r="76" fill="#fff" opacity=".6"/>`;
+   const sp = `${spark(36, 46, 7, opts.hero ? '#fff' : c.b)}${spark(166, 58, 5, opts.hero ? '#FFD3DC' : c.b)}${spark(162, 166, 4, opts.hero ? '#fff' : c.b)}`;
+   return `<svg viewBox="0 0 200 200" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${bg}${sp}${ART[type](c)}</svg>`;
+  }
+  function logo(id) {
+   return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EF6F8E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#9E0B24"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#${id})"/><rect x="12" y="23" width="24" height="15" rx="2.5" fill="#fff"/><rect x="10" y="18" width="28" height="7" rx="2" fill="#FBD9E0"/><rect x="22" y="18" width="4" height="20" fill="#C8102E"/><path d="M24 18c-1.5-5-9-7-9-2.6 0 3.2 5.5 3.6 9 2.6z M24 18c1.5-5 9-7 9-2.6 0 3.2-5.5 3.6-9 2.6z" fill="#fff"/><circle cx="24" cy="18" r="2.2" fill="#FBD9E0"/></svg>`;
+  }
+
+  /* ============================================================
+     LOGIKA
+     ============================================================ */
+  const $ = s => document.querySelector(s);
+  const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  const catLabel = id => (CATS.find(c => c.id === id) || {}).label || '';
+  let activeCat = 'all', query = '';
+
+  /* Keranjang hanya menyimpan id + jumlah. Harga selalu diambil dari PRODUCTS,
+     jadi harga yang diedit di browser tidak ikut terbawa. */
+  let cart = {};
+  try {
+   const saved = JSON.parse(localStorage.getItem('bk_cart') || '{}');
+   for (const k in saved) {
+    const q = saved[k];
+    if (byId(k) && Number.isInteger(q) && q > 0 && q < 100) cart[k] = q;
+   }
+  } catch (e) { }
+  function save() { try { localStorage.setItem('bk_cart', JSON.stringify(cart)); } catch (e) { } }
+  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const total = () => Object.entries(cart).reduce((s, [id, q]) => s + byId(id).price * q, 0);
+
+  function renderChips() {
+   $('#chips').innerHTML = CATS.map(c =>
+    `<button class="chip${c.id === activeCat ? ' active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${c.label}</button>`).join('');
+  }
+  function renderGrid() {
+   const q = query.trim().toLowerCase();
+   const list = PRODUCTS.filter(p =>
+    (activeCat === 'all' || p.cat === activeCat) &&
+    (!q || (p.name + ' ' + p.items.join(' ')).toLowerCase().includes(q)));
+   $('#grid').innerHTML = list.map(p => `
+    <article class="card" data-open="${p.id}" tabindex="0" aria-label="${p.name}, ${rp(p.price)}">
+      <div class="thumb">${art(p.art, p.c)}${p.tag ? `<span class="tag${p.tag === 'Terlaris' ? ' hot' : ''}">${p.tag}</span>` : ''}</div>
+      <span class="card-cat">${catLabel(p.cat)}</span>
+      <h3>${p.name}</h3>
+      <ul class="card-isi">${p.items.slice(0, 3).map(i => `<li>${i}</li>`).join('')}${p.items.length > 3 ? `<li class="more">+${p.items.length - 3} isi lainnya</li>` : ''}</ul>
+      <strong class="card-price">${rp(p.price)}</strong>
+      <div class="card-foot">
+        <button class="buy" data-buy="${p.id}" aria-label="Pesan ${p.name} sekarang">Pesan</button>
+        <button class="add" data-add="${p.id}" aria-label="Tambah ${p.name} ke keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </article>`).join('');
+   $('#empty').hidden = list.length > 0;
+   $('#resultCount').textContent = list.length + ' produk';
+  }
+
+  /* ---- Sheet ---- */
+  let lastFocus = null;
+  function openSheet(id) {
+   closeSheets(true);
+   lastFocus = document.activeElement;
+   $('#overlay').classList.add('show');
+   document.body.classList.add('lock');
+   const s = document.getElementById(id);
+   s.classList.add('open');
+   setTimeout(() => { const f = s.querySelector('.x'); f && f.focus(); }, 60);
+  }
+  function closeSheets(silent) {
+   document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
+   if (silent) return;
+   $('#overlay').classList.remove('show');
+   document.body.classList.remove('lock');
+   if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---- Detail ---- */
+  let detailId = null, detailQty = 1;
+  function openDetail(id) {
+   const p = byId(id); if (!p) return;
+   detailId = id; detailQty = 1;
+   $('#detailBody').innerHTML = `
+    <div class="d-art">${art(p.art, p.c)}</div>
+    <span class="card-cat">${catLabel(p.cat)}</span>
+    <h3 class="d-title">${p.name}</h3>
+    <div class="d-price">${rp(p.price)}</div>
+    <p class="d-desc">${p.desc}</p>
+    <p class="d-sub">Isi parcel</p>
+    <ul class="d-items">${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    <p class="d-note">Isi bisa sedikit berbeda menyesuaikan stok. Ingin isi custom? Tulis di catatan saat memesan.</p>`;
+   updDetail();
+   openSheet('detailSheet');
+  }
+  function updDetail() {
+   $('#dQty').textContent = detailQty;
+   $('#dAdd').textContent = 'Tambah · ' + rp(byId(detailId).price * detailQty);
+  }
+  $('#dMinus').onclick = () => { if (detailQty > 1) { detailQty--; updDetail(); } };
+  $('#dPlus').onclick = () => { if (detailQty < 99) { detailQty++; updDetail(); } };
+  $('#dAdd').onclick = () => { addToCart(detailId, detailQty); closeSheets(); };
+
+  /* ---- Keranjang ---- */
+  function addToCart(id, q) {
+   const p = byId(id); if (!p) return;
+   cart[id] = Math.min(99, (cart[id] || 0) + q);
+   afterCart();
+   toast(`${p.name} masuk keranjang`);
+   const b = $('.cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  }
+  function changeQty(id, d) {
+   if (!cart[id]) return;
+   cart[id] += d;
+   if (cart[id] <= 0) delete cart[id];
+   if (cart[id] > 99) cart[id] = 99;
+   afterCart();
+  }
+  function afterCart() {
+   save();
+   const n = count(), t = total();
+   const badge = $('#badge');
+   badge.textContent = n; badge.classList.toggle('show', n > 0);
+   $('#fcCount').textContent = n + ' barang';
+   $('#fcTotal').textContent = rp(t);
+   const sheetOpen = !!document.querySelector('.sheet.open');
+   $('#floatCart').classList.toggle('show', n > 0 && !sheetOpen);
+   renderCart();
+  }
+  function renderCart() {
+   const ids = Object.keys(cart);
+   $('#cartEmpty').hidden = ids.length > 0;
+   $('#cartFilled').hidden = ids.length === 0;
+   $('#cartFoot').hidden = ids.length === 0;
+   $('#cartItems').innerHTML = ids.map(id => {
+    const p = byId(id), q = cart[id];
+    return `<div class="c-item">
+      <div class="c-thumb">${art(p.art, p.c)}</div>
+      <div class="c-info"><b>${p.name}</b><small>${rp(p.price)} / paket</small>
+        <div class="c-row">
+          <div class="qty"><button data-dec="${id}" aria-label="Kurangi ${p.name}">−</button><span>${q}</span><button data-inc="${id}" aria-label="Tambah ${p.name}">+</button></div>
+          <strong>${rp(p.price * q)}</strong>
+        </div>
+        <button class="del" data-del="${id}">Hapus</button>
+      </div></div>`;
+   }).join('');
+   $('#cartTotal').textContent = rp(total());
+  }
+
+  /* ---- Checkout ke WhatsApp (dipakai keranjang & pesan langsung) ---- */
+  function setErr(id, bad) { document.getElementById(id).classList.toggle('err', bad); return bad; }
+  function readForm(p) {
+   const v = id => document.getElementById(p + id).value;
+   const data = { name: v('name').trim(), phone: v('phone').replace(/[^\d+]/g, ''), date: v('date'), time: v('time'), note: v('note').trim() };
+   const digits = data.phone.replace(/\D/g, '');
+   let bad = false;
+   bad = setErr(p + 'fName', data.name.length < 2) || bad;
+   bad = setErr(p + 'fPhone', digits.length < 10 || digits.length > 14) || bad;
+   bad = setErr(p + 'fDate', !data.date || data.date < document.getElementById(p + 'date').min) || bad;
+   bad = setErr(p + 'fTime', !data.time) || bad;
+   if (bad) {
+    const first = document.querySelector(`#${p === 'o' ? 'orderForm' : 'checkoutForm'} .field.err input, #${p === 'o' ? 'orderForm' : 'checkoutForm'} .field.err select`);
+    first && first.focus();
+    toast('Lengkapi data pengambilan dulu');
+    return null;
+   }
+   return data;
+  }
+  function sendWA(entries, d) {
+   const tgl = new Date(d.date + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+   let sum = 0;
+   const lines = entries.map(([id, q], i) => { const p = byId(id); sum += p.price * q; return `${i + 1}. ${p.name} x${q} = ${rp(p.price * q)}`; });
+   const msg =
+    `Halo Bingkisan Kita, saya ingin memesan:
+
+${lines.join('\n')}
+
+*Total: ${rp(sum)}*
+
+Nama: ${d.name}
+No. HP: ${d.phone}
+Pengambilan: Ambil di tempat
+Tanggal: ${tgl}
+Jam: ${d.time}${d.note ? `\nCatatan: ${d.note}` : ''}
+
+Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
+   window.open(`https://wa.me/${STORE.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+   toast('Pesanan dibuka di WhatsApp');
+  }
+  $('#checkoutForm').addEventListener('submit', e => {
+   e.preventDefault();
+   if (!count()) return;
+   const d = readForm(''); if (d) sendWA(Object.entries(cart), d);
+  });
+
+  /* ---- Pesan langsung (tanpa keranjang) ---- */
+  let orderId = null, orderQty = 1;
+  function openOrder(id) {
+   const p = byId(id); if (!p) return;
+   orderId = id; orderQty = 1;
+   renderOrder();
+   openSheet('orderSheet');
+  }
+  function renderOrder() {
+   const p = byId(orderId);
+   $('#oProd').innerHTML = `<div class="c-thumb">${art(p.art, p.c)}</div>
+    <div><b>${p.name}</b><small>${rp(p.price)} / paket</small>
+    <div class="qty"><button type="button" id="oMinus" aria-label="Kurangi">−</button><span>${orderQty}</span><button type="button" id="oPlus" aria-label="Tambah">+</button></div></div>`;
+   $('#oTotal').textContent = rp(p.price * orderQty);
+   $('#oMinus').onclick = () => { if (orderQty > 1) { orderQty--; renderOrder(); } };
+   $('#oPlus').onclick = () => { if (orderQty < 99) { orderQty++; renderOrder(); } };
+  }
+  $('#orderForm').addEventListener('submit', e => {
+   e.preventDefault();
+   if (!orderId) return;
+   const d = readForm('o'); if (d) sendWA([[orderId, orderQty]], d);
+  });
+  ['name', 'phone', 'date', 'time', 'oname', 'ophone', 'odate', 'otime'].forEach(id => {
+   const el = document.getElementById(id);
+   el.addEventListener('input', e => e.target.closest('.field').classList.remove('err'));
+   el.addEventListener('change', e => e.target.closest('.field').classList.remove('err'));
+  });
+
+  /* ---- Toast ---- */
+  let tt;
+  function toast(t) {
+   const el = $('#toast'); el.textContent = t; el.classList.add('show');
+   clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  /* ---- Event ---- */
+  document.addEventListener('click', e => {
+   const t = e.target;
+   const buy = t.closest('[data-buy]'); if (buy) { e.stopPropagation(); openOrder(buy.dataset.buy); $('#floatCart').classList.remove('show'); return; }
+   const add = t.closest('[data-add]'); if (add) { e.stopPropagation(); addToCart(add.dataset.add, 1); return; }
+   const inc = t.closest('[data-inc]'); if (inc) { changeQty(inc.dataset.inc, 1); return; }
+   const dec = t.closest('[data-dec]'); if (dec) { changeQty(dec.dataset.dec, -1); return; }
+   const del = t.closest('[data-del]'); if (del) { delete cart[del.dataset.del]; afterCart(); return; }
+   const chip = t.closest('[data-cat]'); if (chip) { activeCat = chip.dataset.cat; renderChips(); renderGrid(); return; }
+   if (t.closest('[data-cart]')) { openSheet('cartSheet'); $('#floatCart').classList.remove('show'); return; }
+   if (t.closest('[data-close]') || t.id === 'overlay') { closeSheets(); afterCart(); return; }
+   const open = t.closest('[data-open]'); if (open) { openDetail(open.dataset.open); $('#floatCart').classList.remove('show'); }
+  });
+  document.addEventListener('keydown', e => {
+   if (e.key === 'Escape' && document.querySelector('.sheet.open')) { closeSheets(); afterCart(); }
+   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card')) { e.preventDefault(); openDetail(e.target.dataset.open); }
+  });
+  $('#search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+
+  /* ---- Swipe ke bawah untuk menutup sheet (HP) ---- */
+  document.querySelectorAll('.sheet').forEach(s => {
+   let y0 = null;
+   s.querySelector('.sheet-head').addEventListener('touchstart', e => { y0 = e.touches[0].clientY }, { passive: true });
+   s.querySelector('.sheet-head').addEventListener('touchend', e => {
+    if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) { closeSheets(); afterCart(); }
+    y0 = null;
+   });
+  });
+
+  /* ---- Init ---- */
+  (function init() {
+   $('#heroArt').innerHTML = art('basket', { a: '#FFFFFF', b: '#FBD9E0', r: '#D6A85A' }, { hero: true });
+   $('#footBrand').innerHTML = logo('lg2') + '<span><span class="brand-name">Bingkisan <span>Kita</span></span></span>';
+   $('#storeAddress').textContent = STORE.address;
+   document.querySelectorAll('.js-addr').forEach(el => el.textContent = STORE.address);
+   $('#storeHours').textContent = STORE.hours;
+   $('#mapsLink').href = STORE.maps;
+   const wa = `https://wa.me/${STORE.wa}`;
+   $('#waLink').href = wa; $('#waFoot').href = wa; $('#waFoot').textContent = STORE.waDisplay;
+   $('#yr').textContent = new Date().getFullYear();
+   const d = new Date(); d.setDate(d.getDate() + 1);
+   const minDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+   $('#date').min = minDate; $('#odate').min = minDate;
+   renderChips(); renderGrid(); afterCart();
+  })();
+ </script>
+</body>
+
+</html>
