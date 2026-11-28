@@ -264,13 +264,42 @@
 
   .top .btn-kecil {
    white-space: nowrap;
-   padding: 0 12px
+   padding: 0 12px;
+   gap: 6px
+  }
+
+  .brandbar {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   min-width: 0;
+   flex: 1
+  }
+
+  .brandbar>div {
+   min-width: 0
+  }
+
+  .brandbar img {
+   width: 34px;
+   height: 34px;
+   border-radius: 10px;
+   flex: none
+  }
+
+  @media (max-width:420px) {
+   .hide-xs {
+    display: none
+   }
   }
 
   .top small {
    display: block;
    font-size: 11.5px;
-   color: #F6CFD8
+   color: #F6CFD8;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis
   }
 
   .top .btn-kecil {
@@ -279,22 +308,77 @@
   }
 
   .tabs {
-   display: flex;
-   gap: 6px;
-   padding: 12px 16px 0;
+   display: grid;
+   grid-template-columns: repeat(5, minmax(0, 1fr));
+   gap: 4px;
+   padding: 10px 12px 0;
    max-width: 960px;
-   margin: 0 auto;
-   overflow-x: auto
+   margin: 0 auto
   }
 
   .tab {
-   height: 40px;
-   padding: 0 16px;
-   border-radius: 99px;
-   font-size: 14px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 3px;
+   height: 58px;
+   padding: 0 2px;
+   border-radius: 14px;
+   font-size: 11.5px;
    font-weight: 600;
    color: var(--abu);
-   white-space: nowrap
+   white-space: nowrap;
+   min-width: 0
+  }
+
+  .ticon {
+   position: relative;
+   display: grid;
+   place-items: center
+  }
+
+  .ticon svg {
+   width: 21px;
+   height: 21px
+  }
+
+  .ticon .tbadge {
+   position: absolute;
+   top: -6px;
+   left: 13px;
+   margin: 0
+  }
+
+  @media (min-width:640px) {
+   .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px 0
+   }
+
+   .tab {
+    flex-direction: row;
+    height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+    gap: 8px
+   }
+
+   .ticon svg {
+    width: 18px;
+    height: 18px
+   }
+
+   .ticon {
+    display: inline-flex;
+    align-items: center
+   }
+
+   .ticon .tbadge {
+    position: static;
+    margin-left: 4px
+   }
   }
 
   .tab.active {
@@ -1081,8 +1165,9 @@
     <h1>Admin Bingkisan Kita</h1>
     <p>Masuk untuk mengelola produk dan pengaturan toko.</p>
    </div>
-   <input type="text" name="username" value="admin" autocomplete="username" hidden>
-   <div class="field"><label for="pw">Password admin</label>
+   <div class="field"><label for="un">Username</label><input id="un" name="username" autocomplete="username"
+     autocapitalize="none" spellcheck="false" required></div>
+   <div class="field"><label for="pw">Password</label>
     <div class="pwbox"><input id="pw" type="password" autocomplete="current-password" required>
      <button type="button" class="pwtoggle" id="pwToggle" aria-label="Tampilkan password" aria-pressed="false">
       <svg id="eyeOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1106,20 +1191,50 @@
  <div id="appView" hidden>
   <header class="top">
    <div class="wrap">
-    <div style="min-width:0"><b>Admin toko</b><small id="sessInfo">Bingkisan Kita</small></div>
+    <div class="brandbar"><img src="img/logo.png" alt="" width="34" height="34">
+     <div style="min-width:0"><b>Admin toko</b><small id="sessInfo">Bingkisan Kita</small></div>
+    </div>
     <div style="display:flex;gap:8px">
-     <a class="btn btn-kecil" href="./" target="_blank" rel="noopener" style="text-decoration:none">Lihat toko</a>
+     <a class="btn btn-kecil" href="./" target="_blank" rel="noopener" style="text-decoration:none"
+      aria-label="Lihat toko"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+       <path d="M9 21v-6h6v6" />
+      </svg><span class="hide-xs">Lihat toko</span></a>
      <button class="btn btn-kecil" id="logoutBtn">Keluar</button>
     </div>
    </div>
   </header>
   <nav class="tabs" role="tablist">
-   <button class="tab active" data-tab="pesanan" role="tab">Pesanan <span class="tbadge" id="newBadge"
-     hidden></span></button>
-   <button class="tab" data-tab="produk" role="tab">Produk</button>
-   <button class="tab" data-tab="kategori" role="tab">Kategori</button>
-   <button class="tab" data-tab="faq" role="tab">FAQ</button>
-   <button class="tab" data-tab="pengaturan" role="tab">Pengaturan</button>
+   <button class="tab active" data-tab="pesanan" role="tab"><span class="ticon"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 5h6M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z" />
+      <path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2" />
+      <path d="M9 12h6M9 16h4" />
+     </svg><span class="tbadge" id="newBadge" hidden></span></span>Pesanan</button>
+   <button class="tab" data-tab="produk" role="tab"><span class="ticon"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="9" width="16" height="11" rx="1.5" />
+      <path d="M3 9h18V6.5A1.5 1.5 0 0 0 19.5 5h-15A1.5 1.5 0 0 0 3 6.5z" />
+      <path d="M12 5v15" />
+     </svg></span>Produk</button>
+   <button class="tab" data-tab="kategori" role="tab"><span class="ticon"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" />
+      <circle cx="8" cy="8" r="1.5" />
+     </svg></span>Kategori</button>
+   <button class="tab" data-tab="faq" role="tab"><span class="ticon"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" />
+      <path d="M12 17.5h.01" />
+     </svg></span>FAQ</button>
+   <button class="tab" data-tab="pengaturan" role="tab"><span class="ticon"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path
+       d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+     </svg></span>Pengaturan</button>
   </nav>
 
   <main class="wrap">
@@ -1415,15 +1530,18 @@
    const btn = $('#loginBtn'), err = $('#loginErr');
    err.hidden = true; btn.disabled = true; btn.textContent = 'Memeriksa…';
    try {
-    const r = await api('/api/login', { method: 'POST', json: { password: $('#pw').value } });
-    token = r.token;
-    try { sessionStorage.setItem('bk_admin', token); sessionStorage.setItem('bk_exp', r.expires); sessionStorage.setItem('bk_idle', r.idle_minutes || 30); } catch (e) { }
-    markActive(true);
+    const r = await api('/api/login', { method: 'POST', json: { username: $('#un').value.trim().toLowerCase(), password: $('#pw').value } });
     $('#pw').value = ''; hidePw();
-    showApp();
+    startApp(r);
    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
    btn.disabled = false; btn.textContent = 'Masuk';
   });
+  function startApp(r) {
+   token = r.token;
+   try { sessionStorage.setItem('bk_admin', token); sessionStorage.setItem('bk_exp', r.expires); sessionStorage.setItem('bk_idle', r.idle_minutes || 30); sessionStorage.setItem('bk_user', r.username || ''); } catch (e) { }
+   markActive(true);
+   showApp();
+  }
   /* ===== Batas tidak aktif ===== */
   let lastActive = 0, lastPing = 0;
   function idleMs() { let m = 30; try { m = Number(sessionStorage.getItem('bk_idle')) || 30; } catch (e) { } return m * 60000; }
@@ -1447,7 +1565,8 @@
 
   async function logout(expired) {
    if ((!expired || expired === 'idle') && token) { const t = token; try { await fetch(API + '/api/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + t } }); } catch (e) { } }
-   token = ''; try { ['bk_admin', 'bk_exp', 'bk_last', 'bk_idle'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { }
+   token = ''; try { ['bk_admin', 'bk_exp', 'bk_last', 'bk_idle', 'bk_user'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { }
+   clearInterval(orderTimer);
    closeSheet();
    $('#appView').hidden = true; $('#loginView').hidden = false;
    if (expired) { const er = $('#loginErr'); er.textContent = expired === 'idle' ? 'Anda otomatis keluar karena tidak ada aktivitas selama 30 menit. Silakan masuk lagi.' : 'Sesi berakhir. Silakan masuk lagi.'; er.hidden = false; }
@@ -1457,9 +1576,18 @@
   async function showApp() {
    $('#loginView').hidden = true; $('#appView').hidden = false;
    let exp = 0; try { exp = Number(sessionStorage.getItem('bk_exp')) || 0; } catch (e) { }
-   $('#sessInfo').textContent = exp ? 'Bingkisan Kita · sesi s.d. ' + new Date(exp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'Bingkisan Kita';
+   let user = ''; try { user = sessionStorage.getItem('bk_user') || ''; } catch (e) { }
+   $('#sessInfo').textContent = (user ? user + ' · ' : '') + (exp ? 'login s.d. ' + new Date(exp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'Bingkisan Kita');
    await load(); await loadOrders();
+   clearInterval(orderTimer);
+   // muat ulang pesanan otomatis tiap 1 menit (dilewati kalau sedang mengetik di kartu pesanan)
+   orderTimer = setInterval(() => {
+    if (!token || document.hidden) return;
+    const busy = document.activeElement && document.activeElement.closest && document.activeElement.closest('#olist');
+    if (!busy && !orderDirty) loadOrders();
+   }, 60000);
   }
+  let orderTimer = 0, orderDirty = false;
   async function load() {
    try { DATA = await api('/api/admin/data'); renderAll(); }
    catch (e) { if (token) toast(e.message, true); }
@@ -1474,6 +1602,7 @@
    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
    ['pesanan', 'produk', 'kategori', 'faq', 'pengaturan'].forEach(t => $('#tab-' + t).hidden = t !== b.dataset.tab);
    if (b.dataset.tab === 'pesanan') loadOrders();
+   else load();                       // selalu tampilkan data terbaru saat pindah tab
   });
 
   /* ===== Render ===== */
@@ -1838,7 +1967,8 @@
   ['#oq', '#oStatus', '#oDate'].forEach(s => $(s).addEventListener('input', renderOrders));
   $('#oToday').onclick = () => { const d = new Date(); $('#oDate').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; renderOrders(); };
   $('#oClearDate').onclick = () => { $('#oDate').value = ''; renderOrders(); };
-  $('#oRefresh').onclick = async () => { await loadOrders(); toast('Pesanan dimuat ulang'); };
+  $('#oRefresh').onclick = async () => { orderDirty = false; await loadOrders(); toast('Pesanan dimuat ulang'); };
+  $('#olist').addEventListener('input', () => { orderDirty = true; });
   $('#olist').addEventListener('click', async e => {
    const sv = e.target.closest('[data-osave]'), dl = e.target.closest('[data-odel]');
    if (sv) {
@@ -1848,7 +1978,7 @@
      admin_note: card.querySelector('[data-of="admin_note"]').value
     };
     sv.disabled = true;
-    try { await api('/api/admin/orders/' + id, { method: 'PUT', json: body }); Object.assign(ORDERS.find(o => o.id == id), body); renderOrders(); toast('Pesanan diperbarui'); }
+    try { await api('/api/admin/orders/' + id, { method: 'PUT', json: body }); Object.assign(ORDERS.find(o => o.id == id), body); orderDirty = false; renderOrders(); toast('Pesanan diperbarui'); }
     catch (ex) { toast(ex.message, true); sv.disabled = false; }
    }
    if (dl) {
