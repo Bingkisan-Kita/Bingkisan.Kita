@@ -939,7 +939,332 @@
    border-radius: 20px;
    overflow: hidden;
    aspect-ratio: 4/3;
-   margin-bottom: 14px
+   margin-bottom: 14px;
+   position: relative
+  }
+
+  .d-gal {
+   display: flex;
+   overflow-x: auto;
+   scroll-snap-type: x mandatory;
+   scrollbar-width: none;
+   height: 100%
+  }
+
+  .d-gal::-webkit-scrollbar {
+   display: none
+  }
+
+  .d-gal>* {
+   flex: 0 0 100%;
+   scroll-snap-align: center;
+   height: 100%
+  }
+
+  .d-gal img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block
+  }
+
+  .d-dots {
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 10px;
+   display: flex;
+   justify-content: center;
+   gap: 6px
+  }
+
+  .d-dots span {
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, .6);
+   box-shadow: 0 0 0 1px rgba(75, 15, 31, .15);
+   transition: all .2s
+  }
+
+  .d-dots span.on {
+   background: #fff;
+   width: 18px;
+   border-radius: 4px
+  }
+
+  .d-count {
+   position: absolute;
+   right: 10px;
+   top: 10px;
+   background: rgba(75, 15, 31, .7);
+   color: #fff;
+   font-size: 11.5px;
+   padding: 3px 9px;
+   border-radius: 99px
+  }
+
+  .vpick {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin: 4px 0 14px
+  }
+
+  .vbtn {
+   border: 1.5px solid var(--garis);
+   background: #fff;
+   border-radius: 14px;
+   padding: 8px 12px;
+   text-align: left;
+   min-width: 96px
+  }
+
+  .vbtn b {
+   display: block;
+   font-size: 13.5px
+  }
+
+  .vbtn small {
+   display: block;
+   font-size: 12px;
+   color: var(--delima);
+   font-weight: 600
+  }
+
+  .vbtn em {
+   display: block;
+   font-style: normal;
+   font-size: 11px;
+   color: var(--abu)
+  }
+
+  .vbtn.on {
+   border-color: var(--delima);
+   background: var(--kelopak-2)
+  }
+
+  .vbtn:disabled {
+   opacity: .45;
+   cursor: not-allowed
+  }
+
+  .stat-note {
+   display: flex;
+   gap: 8px;
+   align-items: flex-start;
+   border-radius: 12px;
+   padding: 10px 12px;
+   font-size: 13px;
+   margin: 10px 0 4px
+  }
+
+  .stat-note.pre {
+   background: #FFF4DE;
+   color: #7A4E00
+  }
+
+  .stat-note.habis {
+   background: #F1F1F1;
+   color: #555
+  }
+
+  .tag.pre {
+   background: #FFF4DE;
+   color: #7A4E00
+  }
+
+  .tag.habis {
+   background: #555;
+   color: #fff
+  }
+
+  .tag2 {
+   top: auto;
+   bottom: 10px
+  }
+
+  .card.is-habis .thumb {
+   opacity: .55
+  }
+
+  .buy:disabled,
+  .add:disabled {
+   opacity: .4;
+   cursor: not-allowed
+  }
+
+  .faqs {
+   display: grid;
+   gap: 8px
+  }
+
+  .faqs details {
+   background: #fff;
+   border: 1px solid var(--garis);
+   border-radius: 16px;
+   padding: 0 16px
+  }
+
+  .faqs summary {
+   cursor: pointer;
+   list-style: none;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 12px;
+   padding: 14px 0;
+   font-weight: 600;
+   font-size: 15px
+  }
+
+  .faqs summary::-webkit-details-marker {
+   display: none
+  }
+
+  .faqs summary::after {
+   content: "+";
+   font-size: 22px;
+   color: var(--delima);
+   line-height: 1;
+   flex: none
+  }
+
+  .faqs details[open] summary::after {
+   content: "−"
+  }
+
+  .faqs details p {
+   padding: 0 0 14px;
+   color: var(--abu);
+   font-size: 14px;
+   white-space: pre-line
+  }
+
+  .done {
+   text-align: center;
+   padding: 10px 0 6px;
+   display: grid;
+   gap: 6px;
+   justify-items: center
+  }
+
+  .done svg {
+   width: 96px;
+   height: 96px
+  }
+
+  .done b {
+   font-size: 24px;
+   letter-spacing: .5px;
+   color: var(--delima);
+   font-family: var(--serif)
+  }
+
+  .done p {
+   color: var(--abu);
+   font-size: 14px;
+   max-width: 34ch
+  }
+
+  .form-err {
+   background: #FFE5E9;
+   color: #9E0B24;
+   border-radius: 12px;
+   padding: 10px 12px;
+   font-size: 13.5px
+  }
+
+  .date-hint {
+   font-size: 12.5px;
+   color: #7A4E00;
+   background: #FFF4DE;
+   border-radius: 10px;
+   padding: 8px 10px;
+   margin-top: 6px
+  }
+
+  .tools {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   margin: -6px 0 14px
+  }
+
+  .tools small {
+   color: var(--abu);
+   font-size: 13px
+  }
+
+  .sort {
+   height: 36px;
+   border: 1px solid var(--garis);
+   border-radius: 99px;
+   background: #fff;
+   padding: 0 12px;
+   font-size: 13px;
+   color: var(--anggur)
+  }
+
+  .promo {
+   background: var(--anggur);
+   color: #fff
+  }
+
+  .promo .wrap {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   min-height: 46px;
+   padding-top: 8px;
+   padding-bottom: 8px
+  }
+
+  .promo p {
+   flex: 1;
+   font-size: 13.5px;
+   line-height: 1.4
+  }
+
+  .promo a {
+   color: #FFD3DC;
+   font-weight: 700;
+   white-space: nowrap;
+   font-size: 13.5px
+  }
+
+  .promo button {
+   width: 32px;
+   height: 32px;
+   display: grid;
+   place-items: center;
+   color: #F6CFD8;
+   flex: none
+  }
+
+  .promo button svg {
+   width: 16px;
+   height: 16px
+  }
+
+  .d-foot2 {
+   gap: 8px !important
+  }
+
+  .d-foot2 .btn {
+   padding: 0 14px
+  }
+
+  .d-foot2 .d-cart {
+   flex: 0 0 54px !important;
+   padding: 0 !important
+  }
+
+  .btn-garis-m {
+   border: 1.5px solid var(--delima);
+   color: var(--delima);
+   background: #fff
   }
 
   .d-art svg {
@@ -1435,6 +1760,15 @@
  </header>
 
  <main>
+  <div class="promo" id="promo" hidden>
+   <div class="wrap">
+    <p id="promoText"></p><a id="promoLink" target="_blank" rel="noopener" hidden>Lihat</a>
+    <button id="promoClose" aria-label="Tutup pengumuman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+     </svg></button>
+   </div>
+  </div>
   <!-- ===== Hero ===== -->
   <section class="hero" aria-labelledby="heroTitle">
    <svg class="ribbon" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1484,7 +1818,7 @@
   <section class="sec" id="katalog" aria-labelledby="katTitle">
    <div class="wrap">
     <div class="sec-head">
-     <h2 id="katTitle">Katalog parcel</h2><small id="resultCount"></small>
+     <h2 id="katTitle">Katalog parcel</h2>
     </div>
     <label class="search"><span class="sr">Cari parcel</span>
      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1494,6 +1828,13 @@
      <input id="search" type="search" placeholder="Cari parcel, misalnya kurma atau buah" autocomplete="off">
     </label>
     <div class="chips" id="chips" role="tablist" aria-label="Kategori"></div>
+    <div class="tools"><small id="resultCount"></small>
+     <select class="sort" id="sort" aria-label="Urutkan produk">
+      <option value="rek">Urutan toko</option>
+      <option value="murah">Harga termurah</option>
+      <option value="mahal">Harga termahal</option>
+     </select>
+    </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden><b id="emptyTitle">Parcel tidak ditemukan</b><span id="emptyMsg">Coba kata lain
       atau pilih kategori Semua.</span></div>
@@ -1522,6 +1863,16 @@
       <div><b>Ambil di toko</b><span>Datang sesuai jadwal. Parcel sudah siap dan terbungkus rapi.</span></div>
      </div>
     </div>
+   </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="sec" id="faq" aria-labelledby="faqTitle" hidden>
+   <div class="wrap">
+    <div class="sec-head">
+     <h2 id="faqTitle">Pertanyaan yang sering ditanyakan</h2>
+    </div>
+    <div class="faqs" id="faqs"></div>
    </div>
   </section>
 
@@ -1581,10 +1932,17 @@
     </svg></button>
   </div>
   <div class="sheet-body" id="detailBody"></div>
-  <div class="sheet-foot">
+  <div class="sheet-foot d-foot2">
    <div class="qty"><button id="dMinus" aria-label="Kurangi">−</button><span id="dQty">1</span><button id="dPlus"
      aria-label="Tambah">+</button></div>
-   <button class="btn btn-merah" id="dAdd">Tambah ke keranjang</button>
+   <button class="btn btn-garis-m d-cart" id="dAdd" aria-label="Tambah ke keranjang" title="Tambah ke keranjang"><svg
+     viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">
+     <path d="M6 7h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" />
+     <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+     <path d="M12 11v6M9 14h6" />
+    </svg></button>
+   <button class="btn btn-merah" id="dBuy">Pesan</button>
   </div>
  </div>
 
@@ -1632,7 +1990,7 @@
      </div>
      <div class="row2">
       <div class="field" id="fDate"><label for="date">Tanggal ambil <em>*</em></label><input id="date" type="date">
-       <div class="msg">Pilih tanggal, minimal besok.</div>
+       <div class="msg">Pilih tanggal sesuai batas paling cepat.</div>
       </div>
       <div class="field" id="fTime"><label for="time">Jam ambil <em>*</em></label>
        <select id="time">
@@ -1645,14 +2003,16 @@
        <div class="msg">Pilih jam ambil.</div>
       </div>
      </div>
+     <div class="date-hint" id="dateHint" hidden></div>
      <div class="field"><label for="note">Catatan atau kartu ucapan</label><textarea id="note" maxlength="300"
        placeholder="Contoh: kartu ucapan “Selamat Hari Raya, keluarga Pak Budi”"></textarea></div>
+     <div class="form-err" id="checkoutFormErr" hidden></div>
     </form>
    </div>
   </div>
   <div class="sheet-foot cart-foot" id="cartFoot" hidden>
    <div class="sum"><small>Total belanja</small><b id="cartTotal">Rp 0</b></div>
-   <button class="btn btn-wa" type="submit" form="checkoutForm">
+   <button class="btn btn-wa" type="submit" form="checkoutForm" id="cSubmit">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
      <path
       d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" />
@@ -1694,7 +2054,7 @@
     </div>
     <div class="row2">
      <div class="field" id="ofDate"><label for="odate">Tanggal ambil <em>*</em></label><input id="odate" type="date">
-      <div class="msg">Pilih tanggal, minimal besok.</div>
+      <div class="msg">Pilih tanggal sesuai batas paling cepat.</div>
      </div>
      <div class="field" id="ofTime"><label for="otime">Jam ambil <em>*</em></label>
       <select id="otime">
@@ -1707,19 +2067,49 @@
       <div class="msg">Pilih jam ambil.</div>
      </div>
     </div>
+    <div class="date-hint" id="odateHint" hidden></div>
     <div class="field"><label for="onote">Catatan atau kartu ucapan</label><textarea id="onote" maxlength="300"
       placeholder="Contoh: kartu ucapan “Selamat Hari Raya, keluarga Pak Budi”"></textarea></div>
+    <div class="form-err" id="orderFormErr" hidden></div>
    </form>
   </div>
   <div class="sheet-foot cart-foot">
    <div class="sum"><small>Total</small><b id="oTotal">Rp 0</b></div>
-   <button class="btn btn-wa" type="submit" form="orderForm"><svg viewBox="0 0 24 24" width="18" height="18"
-     fill="currentColor" aria-hidden="true">
+   <button class="btn btn-wa" type="submit" form="orderForm" id="oSubmit"><svg viewBox="0 0 24 24" width="18"
+     height="18" fill="currentColor" aria-hidden="true">
      <path
       d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" />
     </svg>
     Pesan via WhatsApp
    </button>
+  </div>
+ </div>
+
+ <div class="sheet" id="doneSheet" role="dialog" aria-modal="true" aria-label="Pesanan tercatat">
+  <div class="handle"></div>
+  <div class="sheet-head">
+   <h2>Pesanan tercatat</h2><button class="x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg></button>
+  </div>
+  <div class="sheet-body">
+   <div class="done">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+     <circle cx="60" cy="60" r="56" fill="#FDE8EC" />
+     <path d="M60 92C34 72 22 52 34 38C44 27 56 33 60 44C64 33 76 27 86 38C98 52 86 72 60 92Z" fill="none"
+      stroke="#C8102E" stroke-width="8" stroke-linejoin="round" />
+     <path d="M45 60l10 10 20-22" fill="none" stroke="#1FA855" stroke-width="8" stroke-linecap="round"
+      stroke-linejoin="round" />
+    </svg>
+    <p>Nomor pesanan Anda</p>
+    <b id="doneCode">-</b>
+    <p id="doneMsg">Kirim pesan yang sudah terisi di WhatsApp supaya pesanan kami proses.</p>
+   </div>
+  </div>
+  <div class="sheet-foot">
+   <a class="btn btn-wa" id="doneWa" target="_blank" rel="noopener" style="flex:1;text-decoration:none">Buka
+    WhatsApp</a>
   </div>
  </div>
 
@@ -1824,45 +2214,107 @@
   const rp = n => 'Rp ' + n.toLocaleString('id-ID');
   const byId = id => PRODUCTS.find(p => String(p.id) === String(id));
   const catLabel = id => (CATS.find(c => c.id === id) || {}).label || '';
-  let activeCat = 'all', query = '';
+  let activeCat = 'all', query = '', sortMode = 'rek', catalogReady = false;
+  let SCHED = { weekdays: [], dates: [], full: [] };
 
-  /* Keranjang hanya menyimpan id + jumlah. Harga selalu diambil dari PRODUCTS,
-     jadi harga yang diedit di browser tidak ikut terbawa. */
+  /* ---- Status stok & varian ----
+     Kunci keranjang: "<idProduk>" atau "<idProduk>:<idVarian>". Harga selalu diambil dari data katalog. */
+  const effStatus = (p, v) => (v && v.status && v.status !== 'ikut') ? v.status : (p.status || 'tersedia');
+  const leadDays = (p, v) => effStatus(p, v) === 'preorder' ? Math.max(1, Number(p.preorder_days) || 1) : 1;
+  function line(key) {
+   const [pid, vid] = String(key).split(':');
+   const p = byId(pid); if (!p) return null;
+   const vs = p.variants || [];
+   const v = vid ? vs.find(x => x.id === vid) : null;
+   if (vid && !v) return null;          // varian sudah dihapus admin
+   if (!vid && vs.length) return null;  // produk sekarang wajib pilih varian
+   return {
+    key, p, v, price: v ? v.price : p.price, status: effStatus(p, v),
+    title: p.name + (v ? ` (${v.name})` : ''), days: leadDays(p, v)
+   };
+  }
+  function available(p) {
+   const vs = p.variants || [];
+   return vs.length ? vs.some(v => effStatus(p, v) !== 'habis') : effStatus(p) !== 'habis';
+  }
+  function priceLabel(p) { return ((p.variants || []).length > 1 ? 'Mulai ' : '') + rp(p.price); }
+
   let cart = {};
   function restoreCart() {
    try {
     const saved = JSON.parse(localStorage.getItem('bk_cart') || '{}');
     for (const k in saved) {
-     const q = saved[k];
-     if (byId(k) && Number.isInteger(q) && q > 0 && q < 100) cart[k] = q;
+     const q = saved[k], l = line(k);
+     if (l && l.status !== 'habis' && Number.isInteger(q) && q > 0 && q < 100) cart[k] = q;
     }
    } catch (e) { }
   }
-  function save() { try { localStorage.setItem('bk_cart', JSON.stringify(cart)); } catch (e) { } }
+  function save() { if (!catalogReady) return; /* jangan timpa keranjang tersimpan sebelum katalog termuat */ try { localStorage.setItem('bk_cart', JSON.stringify(cart)); } catch (e) { } }
+  const cartLines = () => Object.keys(cart).map(line).filter(Boolean);
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-  const total = () => Object.entries(cart).reduce((s, [id, q]) => s + byId(id).price * q, 0);
+  const total = () => cartLines().reduce((s, l) => s + l.price * cart[l.key], 0);
+
+  /* ---- Tanggal ambil paling cepat ---- */
+  function isoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+  function setMinDate(prefix, lines) {
+   const days = Math.max(1, ...lines.map(l => l.days));
+   const d = new Date(); d.setDate(d.getDate() + days);
+   const input = document.getElementById(prefix + 'date'), hint = document.getElementById(prefix + 'dateHint');
+   input.min = isoDate(d);
+   if (input.value && input.value < input.min) input.value = '';
+   const pre = lines.some(l => l.status === 'preorder');
+   const msgs = [];
+   if (pre) msgs.push(`Ada produk pre-order, jadi paling cepat diambil ${d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}.`);
+   const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+   if (SCHED.weekdays.length) msgs.push(`Toko tutup setiap ${SCHED.weekdays.map(w => HARI[w]).join(', ')}.`);
+   hint.hidden = !msgs.length;
+   hint.textContent = msgs.join(' ');
+   checkDate(prefix);
+  }
+  /* Tanggal yang tidak bisa dipilih: hari tutup rutin, tanggal tutup, tanggal penuh */
+  function dateProblem(iso) {
+   if (!iso) return '';
+   const wd = new Date(iso + 'T00:00:00').getDay();
+   const label = new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+   if (SCHED.weekdays.includes(wd) || SCHED.dates.includes(iso)) return `Toko tutup pada ${label}. Pilih tanggal lain.`;
+   if (SCHED.full.includes(iso)) return `Pesanan untuk ${label} sudah penuh. Pilih tanggal lain.`;
+   return '';
+  }
+  function checkDate(prefix) {
+   const input = document.getElementById(prefix + 'date'), field = document.getElementById(prefix + 'fDate');
+   const prob = dateProblem(input.value);
+   field.querySelector('.msg').textContent = prob || 'Pilih tanggal sesuai batas paling cepat.';
+   field.classList.toggle('err', !!prob);
+   return !prob;
+  }
 
   function renderChips() {
    $('#chips').innerHTML = CATS.map(c =>
-    `<button class="chip${c.id === activeCat ? ' active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${esc(c.label)}</button>`).join('');
+    `<button class="chip${c.id === activeCat ? ' active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
   }
+  const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   function renderGrid() {
    const q = query.trim().toLowerCase();
-   const list = PRODUCTS.filter(p =>
+   let list = PRODUCTS.filter(p =>
     (activeCat === 'all' || p.cat === activeCat) &&
-    (!q || (p.name + ' ' + p.items.join(' ')).toLowerCase().includes(q)));
-   $('#grid').innerHTML = list.map(p => `
-    <article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${rp(p.price)}">
-      <div class="thumb">${pic(p)}${p.tag ? `<span class="tag${p.tag === 'Terlaris' ? ' hot' : ''}">${esc(p.tag)}</span>` : ''}</div>
+    (!q || (p.name + ' ' + p.items.join(' ') + ' ' + (p.variants || []).map(v => v.name).join(' ')).toLowerCase().includes(q)));
+   if (sortMode !== 'rek') list = list.slice().sort((a, b) => sortMode === 'murah' ? a.price - b.price : b.price - a.price);
+   $('#grid').innerHTML = list.map(p => {
+    const ok = available(p), pre = ok && p.status === 'preorder';
+    const badge = !ok ? '<span class="tag habis tag2">Habis</span>' : pre ? `<span class="tag pre tag2">Pre-order ${Number(p.preorder_days) || 1} hari</span>` : '';
+    return `
+    <article class="card${ok ? '' : ' is-habis'}" data-open="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${priceLabel(p)}${ok ? '' : ', habis'}">
+      <div class="thumb">${pic(p)}${p.tag ? `<span class="tag${p.tag === 'Terlaris' ? ' hot' : ''}">${esc(p.tag)}</span>` : ''}${badge}</div>
       <span class="card-cat">${esc(catLabel(p.cat))}</span>
       <h3>${esc(p.name)}</h3>
       <ul class="card-isi">${p.items.slice(0, 3).map(i => `<li>${esc(i)}</li>`).join('')}${p.items.length > 3 ? `<li class="more">+${p.items.length - 3} isi lainnya</li>` : ''}</ul>
-      <strong class="card-price">${rp(p.price)}</strong>
+      <strong class="card-price">${priceLabel(p)}</strong>
       <div class="card-foot">
-        <button class="buy" data-buy="${p.id}" aria-label="Pesan ${esc(p.name)} sekarang">Pesan</button>
-        <button class="add" data-add="${p.id}" aria-label="Tambah ${esc(p.name)} ke keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="buy" data-buy="${p.id}" ${ok ? '' : 'disabled'} aria-label="Pesan ${esc(p.name)} sekarang">${ok ? 'Pesan' : 'Habis'}</button>
+        <button class="add" data-add="${p.id}" ${ok ? '' : 'disabled'} aria-label="Tambah ${esc(p.name)} ke keranjang">${PLUS}</button>
       </div>
-    </article>`).join('');
+    </article>`;
+   }).join('');
    $('#empty').hidden = list.length > 0;
    $('#resultCount').textContent = list.length + ' produk';
   }
@@ -1887,46 +2339,78 @@
   }
 
   /* ---- Detail ---- */
-  let detailId = null, detailQty = 1;
+  let detailId = null, detailVar = null, detailQty = 1;
+  function gallery(p) {
+   const imgs = p.images || [];
+   if (!imgs.length) return `<div class="d-art">${art(p.art, p.c)}</div>`;
+   return `<div class="d-art"><div class="d-gal" id="dGal">${imgs.map((k, i) => `<img src="${API}/img/${encodeURIComponent(k)}" alt="${esc(p.name)} foto ${i + 1}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+    ${imgs.length > 1 ? `<span class="d-count" id="dCount">1/${imgs.length}</span><div class="d-dots" id="dDots">${imgs.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>` : ''}</div>`;
+  }
   function openDetail(id) {
    const p = byId(id); if (!p) return;
    detailId = id; detailQty = 1;
+   const vs = p.variants || [];
+   const firstOk = vs.find(v => effStatus(p, v) !== 'habis');
+   detailVar = vs.length ? (firstOk ? firstOk.id : vs[0].id) : null;
    $('#detailBody').innerHTML = `
-    <div class="d-art">${pic(p)}</div>
+    ${gallery(p)}
     <span class="card-cat">${esc(catLabel(p.cat))}</span>
     <h3 class="d-title">${esc(p.name)}</h3>
-    <div class="d-price">${rp(p.price)}</div>
-    <p class="d-desc">${esc(p.desc)}</p>
-    <p class="d-sub">Isi parcel</p>
-    <ul class="d-items">${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <div class="d-price" id="dPrice"></div>
+    <div id="dStat"></div>
+    ${vs.length ? `<p class="d-sub" style="margin-top:12px">Pilih ukuran</p><div class="vpick" id="vPick">${vs.map(v => {
+    const st = effStatus(p, v);
+    return `<button type="button" class="vbtn" data-var="${esc(v.id)}" ${st === 'habis' ? 'disabled' : ''} aria-pressed="false"><b>${esc(v.name)}</b><small>${rp(v.price)}</small>${st === 'habis' ? '<em>Habis</em>' : st === 'preorder' ? '<em>Pre-order</em>' : ''}</button>`;
+   }).join('')}</div>` : ''}
+    ${p.desc ? `<p class="d-desc">${esc(p.desc)}</p>` : ''}
+    ${p.items.length ? `<p class="d-sub">Isi parcel</p><ul class="d-items">${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
     <p class="d-note">Isi bisa sedikit berbeda menyesuaikan stok. Ingin isi custom? Tulis di catatan saat memesan.</p>`;
+   const g = $('#dGal');
+   if (g && $('#dDots')) g.addEventListener('scroll', () => {
+    const i = Math.round(g.scrollLeft / g.clientWidth);
+    document.querySelectorAll('#dDots span').forEach((d, j) => d.classList.toggle('on', i === j));
+    $('#dCount').textContent = `${i + 1}/${(p.images || []).length}`;
+   }, { passive: true });
    updDetail();
    openSheet('detailSheet');
   }
   function updDetail() {
+   const p = byId(detailId), l = line(detailVar ? `${detailId}:${detailVar}` : detailId);
+   document.querySelectorAll('#vPick .vbtn').forEach(b => { const on = b.dataset.var === detailVar; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+   const price = l ? l.price : p.price, st = l ? l.status : 'habis';
+   $('#dPrice').textContent = rp(price);
+   $('#dStat').innerHTML = st === 'preorder'
+    ? `<div class="stat-note pre"><span>Pre-order: siap ${l.days} hari setelah pesan.${p.preorder_note ? ' ' + esc(p.preorder_note) : ''}</span></div>`
+    : st === 'habis' ? '<div class="stat-note habis"><span>Stok sedang habis. Tanyakan ketersediaannya lewat WhatsApp.</span></div>' : '';
    $('#dQty').textContent = detailQty;
-   $('#dAdd').textContent = 'Tambah · ' + rp(byId(detailId).price * detailQty);
+   const ok = st !== 'habis';
+   $('#dAdd').disabled = !ok; $('#dBuy').disabled = !ok;
+   $('#dBuy').textContent = ok ? 'Pesan' : 'Habis';
   }
+  $('#detailBody').addEventListener('click', e => { const b = e.target.closest('[data-var]'); if (b && !b.disabled) { detailVar = b.dataset.var; updDetail(); } });
   $('#dMinus').onclick = () => { if (detailQty > 1) { detailQty--; updDetail(); } };
   $('#dPlus').onclick = () => { if (detailQty < 99) { detailQty++; updDetail(); } };
-  $('#dAdd').onclick = () => { addToCart(detailId, detailQty); closeSheets(); };
+  const detailKey = () => detailVar ? `${detailId}:${detailVar}` : String(detailId);
+  $('#dAdd').onclick = () => { addToCart(detailKey(), detailQty); closeSheets(); afterCart(); };
+  $('#dBuy').onclick = () => { openOrder(detailKey(), detailQty); };
 
   /* ---- Keranjang ---- */
-  function addToCart(id, q) {
-   const p = byId(id); if (!p) return;
-   cart[id] = Math.min(99, (cart[id] || 0) + q);
+  function addToCart(key, q) {
+   const l = line(key); if (!l || l.status === 'habis') return;
+   cart[key] = Math.min(99, (cart[key] || 0) + q);
    afterCart();
-   toast(`${esc(p.name)} masuk keranjang`);
+   toast(`${l.title} masuk keranjang`);
    const b = $('.cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   }
-  function changeQty(id, d) {
-   if (!cart[id]) return;
-   cart[id] += d;
-   if (cart[id] <= 0) delete cart[id];
-   if (cart[id] > 99) cart[id] = 99;
+  function changeQty(key, d) {
+   if (!cart[key]) return;
+   cart[key] += d;
+   if (cart[key] <= 0) delete cart[key];
+   if (cart[key] > 99) cart[key] = 99;
    afterCart();
   }
   function afterCart() {
+   if (catalogReady) for (const k of Object.keys(cart)) if (!line(k)) delete cart[k];
    save();
    const n = count(), t = total();
    const badge = $('#badge');
@@ -1938,23 +2422,24 @@
    renderCart();
   }
   function renderCart() {
-   const ids = Object.keys(cart);
-   $('#cartEmpty').hidden = ids.length > 0;
-   $('#cartFilled').hidden = ids.length === 0;
-   $('#cartFoot').hidden = ids.length === 0;
-   $('#cartItems').innerHTML = ids.map(id => {
-    const p = byId(id), q = cart[id];
+   const lines = cartLines();
+   $('#cartEmpty').hidden = lines.length > 0;
+   $('#cartFilled').hidden = lines.length === 0;
+   $('#cartFoot').hidden = lines.length === 0;
+   $('#cartItems').innerHTML = lines.map(l => {
+    const q = cart[l.key], k = esc(l.key);
     return `<div class="c-item">
-      <div class="c-thumb">${pic(p)}</div>
-      <div class="c-info"><b>${esc(p.name)}</b><small>${rp(p.price)} / paket</small>
+      <div class="c-thumb">${pic(l.p)}</div>
+      <div class="c-info"><b>${esc(l.title)}</b><small>${rp(l.price)} / paket${l.status === 'preorder' ? ` · Pre-order ${l.days} hari` : ''}</small>
         <div class="c-row">
-          <div class="qty"><button data-dec="${id}" aria-label="Kurangi ${esc(p.name)}">−</button><span>${q}</span><button data-inc="${id}" aria-label="Tambah ${esc(p.name)}">+</button></div>
-          <strong>${rp(p.price * q)}</strong>
+          <div class="qty"><button data-dec="${k}" aria-label="Kurangi ${esc(l.title)}">−</button><span>${q}</span><button data-inc="${k}" aria-label="Tambah ${esc(l.title)}">+</button></div>
+          <strong>${rp(l.price * q)}</strong>
         </div>
-        <button class="del" data-del="${id}">Hapus</button>
+        <button class="del" data-del="${k}">Hapus</button>
       </div></div>`;
    }).join('');
    $('#cartTotal').textContent = rp(total());
+   setMinDate('', lines);
   }
 
   /* ---- Checkout ke WhatsApp (dipakai keranjang & pesan langsung) ---- */
@@ -1966,7 +2451,8 @@
    let bad = false;
    bad = setErr(p + 'fName', data.name.length < 2) || bad;
    bad = setErr(p + 'fPhone', digits.length < 10 || digits.length > 14) || bad;
-   bad = setErr(p + 'fDate', !data.date || data.date < document.getElementById(p + 'date').min) || bad;
+   bad = setErr(p + 'fDate', !data.date || data.date < document.getElementById(p + 'date').min || !!dateProblem(data.date)) || bad;
+   if (data.date && dateProblem(data.date)) checkDate(p);
    bad = setErr(p + 'fTime', !data.time) || bad;
    if (bad) {
     const first = document.querySelector(`#${p === 'o' ? 'orderForm' : 'checkoutForm'} .field.err input, #${p === 'o' ? 'orderForm' : 'checkoutForm'} .field.err select`);
@@ -1976,12 +2462,15 @@
    }
    return data;
   }
-  function sendWA(entries, d) {
+  function waMessage(rows, d, code) {
    const tgl = new Date(d.date + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
    let sum = 0;
-   const lines = entries.map(([id, q], i) => { const p = byId(id); sum += p.price * q; return `${i + 1}. ${esc(p.name)} x${q} = ${rp(p.price * q)}`; });
-   const msg =
-    `Halo Bingkisan Kita, saya ingin memesan:
+   const lines = rows.map((r, i) => {
+    sum += r.price * r.qty;
+    return `${i + 1}. ${r.title} x${r.qty} = ${rp(r.price * r.qty)}${r.status === 'preorder' ? ` (Pre-order, siap ${r.days} hari)` : ''}`;
+   });
+   const pre = rows.some(r => r.status === 'preorder');
+   return `Halo Bingkisan Kita, saya ingin memesan:${code ? `\n*No. pesanan: ${code}*` : ''}
 
 ${lines.join('\n')}
 
@@ -1991,44 +2480,88 @@ Nama: ${d.name}
 No. HP: ${d.phone}
 Pengambilan: Ambil di tempat
 Tanggal: ${tgl}
-Jam: ${d.time}${d.note ? `\nCatatan: ${d.note}` : ''}
+Jam: ${d.time}${d.note ? `\nCatatan: ${d.note}` : ''}${pre ? '\n\nPesanan ini termasuk produk pre-order.' : ''}
 
 Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
-   window.open(`https://wa.me/${STORE.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-   toast('Pesanan dibuka di WhatsApp');
+  }
+  /* Simpan pesanan ke server dulu (dapat nomor pesanan), lalu buka WhatsApp.
+     Kalau server sedang gangguan, WhatsApp tetap dibuka tanpa nomor pesanan supaya pesanan tidak hilang. */
+  async function submitOrder(prefix, entries, d) {
+   const errBox = document.getElementById((prefix === 'o' ? 'orderForm' : 'checkoutForm') + 'Err');
+   const btn = document.getElementById(prefix === 'o' ? 'oSubmit' : 'cSubmit');
+   errBox.hidden = true;
+   const local = entries.map(([key, q]) => { const l = line(key); return l && l.status !== 'habis' ? { ...l, qty: q } : null; }).filter(Boolean);
+   if (!local.length) { toast('Produk yang dipilih sedang habis'); return; }
+   // buka tab dulu saat tombol ditekan, supaya tidak diblokir browser HP
+   const win = window.open('', '_blank');
+   if (win) { try { win.opener = null; win.document.title = 'Membuka WhatsApp…'; } catch (e) { } }
+   const oldText = btn.innerHTML; btn.disabled = true; btn.textContent = 'Mengirim…';
+   let rows = local, code = '';
+   try {
+    const res = await fetch(API + '/api/order', {
+     method: 'POST', headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify({ name: d.name, phone: d.phone, date: d.date, time: d.time, note: d.note, items: local.map(l => [l.key, l.qty]) })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.code) { code = data.code; rows = data.items; }
+    else if (res.status >= 400 && res.status < 500) {
+     // pesanan ditolak (tanggal tutup, produk habis, terlalu sering, dll): tampilkan alasannya
+     if (win) win.close();
+     errBox.textContent = data.error || 'Pesanan belum bisa dikirim. Periksa lagi datanya.';
+     errBox.hidden = false; errBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+     btn.disabled = false; btn.innerHTML = oldText;
+     if (res.status === 409) loadCatalog();
+     return;
+    }
+   } catch (e) { /* server tidak terjangkau: lanjut tanpa nomor pesanan */ }
+   const url = `https://wa.me/${STORE.wa}?text=${encodeURIComponent(waMessage(rows, d, code))}`;
+   if (win) win.location.href = url; else window.open(url, '_blank', 'noopener');
+   btn.disabled = false; btn.innerHTML = oldText;
+   if (prefix !== 'o') { cart = {}; afterCart(); }
+   $('#doneCode').textContent = code || '—';
+   $('#doneMsg').textContent = code
+    ? 'Pesanan sudah kami catat. Kirim pesan yang sudah terisi di WhatsApp supaya segera kami konfirmasi.'
+    : 'Kirim pesan yang sudah terisi di WhatsApp supaya pesanan segera kami proses.';
+   $('#doneWa').href = url;
+   ['', 'o'].forEach(p => { const f = document.getElementById(p === 'o' ? 'orderForm' : 'checkoutForm'); f.reset(); f.querySelectorAll('.field.err').forEach(x => x.classList.remove('err')); });
+   openSheet('doneSheet');
   }
   $('#checkoutForm').addEventListener('submit', e => {
    e.preventDefault();
    if (!count()) return;
-   const d = readForm(''); if (d) sendWA(Object.entries(cart), d);
+   const d = readForm(''); if (d) submitOrder('', Object.entries(cart), d);
   });
 
   /* ---- Pesan langsung (tanpa keranjang) ---- */
-  let orderId = null, orderQty = 1;
-  function openOrder(id) {
-   const p = byId(id); if (!p) return;
-   orderId = id; orderQty = 1;
+  let orderKey = null, orderQty = 1;
+  function openOrder(key, qty) {
+   const l = line(key);
+   if (!l) { openDetail(String(key).split(':')[0]); return; }  // produk bervarian: pilih varian dulu
+   if (l.status === 'habis') return;
+   orderKey = key; orderQty = qty || 1;
    renderOrder();
    openSheet('orderSheet');
   }
   function renderOrder() {
-   const p = byId(orderId);
-   $('#oProd').innerHTML = `<div class="c-thumb">${pic(p)}</div>
-    <div><b>${esc(p.name)}</b><small>${rp(p.price)} / paket</small>
+   const l = line(orderKey); if (!l) return;
+   $('#oProd').innerHTML = `<div class="c-thumb">${pic(l.p)}</div>
+    <div><b>${esc(l.title)}</b><small>${rp(l.price)} / paket${l.status === 'preorder' ? ` · Pre-order ${l.days} hari` : ''}</small>
     <div class="qty"><button type="button" id="oMinus" aria-label="Kurangi">−</button><span>${orderQty}</span><button type="button" id="oPlus" aria-label="Tambah">+</button></div></div>`;
-   $('#oTotal').textContent = rp(p.price * orderQty);
+   $('#oTotal').textContent = rp(l.price * orderQty);
    $('#oMinus').onclick = () => { if (orderQty > 1) { orderQty--; renderOrder(); } };
    $('#oPlus').onclick = () => { if (orderQty < 99) { orderQty++; renderOrder(); } };
+   setMinDate('o', [l]);
   }
   $('#orderForm').addEventListener('submit', e => {
    e.preventDefault();
-   if (!orderId) return;
-   const d = readForm('o'); if (d) sendWA([[orderId, orderQty]], d);
+   if (!orderKey) return;
+   const d = readForm('o'); if (d) submitOrder('o', [[orderKey, orderQty]], d);
   });
+  ['date', 'odate'].forEach(id => document.getElementById(id).addEventListener('change', () => checkDate(id === 'odate' ? 'o' : '')));
   ['name', 'phone', 'date', 'time', 'oname', 'ophone', 'odate', 'otime'].forEach(id => {
    const el = document.getElementById(id);
    el.addEventListener('input', e => e.target.closest('.field').classList.remove('err'));
-   el.addEventListener('change', e => e.target.closest('.field').classList.remove('err'));
+   if (!/date$/.test(id)) el.addEventListener('change', e => e.target.closest('.field').classList.remove('err'));
   });
 
   /* ---- Toast ---- */
@@ -2039,10 +2572,15 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
   }
 
   /* ---- Event ---- */
+  function quickAction(pid, mode) {
+   const p = byId(pid); if (!p) return;
+   if ((p.variants || []).length) { openDetail(pid); return; }   // ada varian: pilih dulu di detail
+   if (mode === 'buy') openOrder(String(pid), 1); else addToCart(String(pid), 1);
+  }
   document.addEventListener('click', e => {
    const t = e.target;
-   const buy = t.closest('[data-buy]'); if (buy) { e.stopPropagation(); openOrder(buy.dataset.buy); $('#floatCart').classList.remove('show'); return; }
-   const add = t.closest('[data-add]'); if (add) { e.stopPropagation(); addToCart(add.dataset.add, 1); return; }
+   const buy = t.closest('[data-buy]'); if (buy) { e.stopPropagation(); if (!buy.disabled) { quickAction(buy.dataset.buy, 'buy'); $('#floatCart').classList.remove('show'); } return; }
+   const add = t.closest('[data-add]'); if (add) { e.stopPropagation(); if (!add.disabled) quickAction(add.dataset.add, 'add'); return; }
    const inc = t.closest('[data-inc]'); if (inc) { changeQty(inc.dataset.inc, 1); return; }
    const dec = t.closest('[data-dec]'); if (dec) { changeQty(dec.dataset.dec, -1); return; }
    const del = t.closest('[data-del]'); if (del) { delete cart[del.dataset.del]; afterCart(); return; }
@@ -2056,6 +2594,7 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card')) { e.preventDefault(); openDetail(e.target.dataset.open); }
   });
   $('#search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+  $('#sort').addEventListener('change', e => { sortMode = e.target.value; renderGrid(); });
 
   /* ---- Swipe ke bawah untuk menutup sheet (HP) ---- */
   document.querySelectorAll('.sheet').forEach(s => {
@@ -2066,6 +2605,25 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
     y0 = null;
    });
   });
+
+  /* ---- Banner promo ---- */
+  function applyBanner(st) {
+   let closed = ''; try { closed = sessionStorage.getItem('bk_promo_closed') || ''; } catch (e) { }
+   const text = st.banner_text || '';
+   const show = st.banner_active === '1' && text && closed !== text;
+   $('#promo').hidden = !show;
+   if (!show) return;
+   $('#promoText').textContent = text;
+   const link = /^https:\/\//.test(st.banner_link || '') ? st.banner_link : '';
+   $('#promoLink').hidden = !link; if (link) $('#promoLink').href = link;
+   $('#promoClose').onclick = () => { $('#promo').hidden = true; try { sessionStorage.setItem('bk_promo_closed', text); } catch (e) { } };
+  }
+
+  /* ---- FAQ ---- */
+  function renderFaqs(list) {
+   $('#faq').hidden = !list.length;
+   $('#faqs').innerHTML = list.map(f => `<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
+  }
 
   /* ---- Init ---- */
   function applyStore() {
@@ -2082,11 +2640,14 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
    $('#emptyTitle').textContent = 'Memuat katalog…';
    $('#emptyMsg').textContent = '';
    try {
-    const res = await fetch(API + '/api/catalog');
+    const res = await fetch(API + '/api/catalog', { cache: 'no-cache' }); // selalu cek data terbaru (stok, tanggal penuh)
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
     CATS = [{ id: 'all', label: 'Semua' }].concat((d.categories || []).filter(c => (d.products || []).some(p => p.cat === c.id)));
-    PRODUCTS = (d.products || []).map((p, i) => Object.assign({}, p, { items: Array.isArray(p.items) ? p.items : [], c: PALETTES[i % PALETTES.length] }));
+    PRODUCTS = (d.products || []).map((p, i) => Object.assign({}, p, {
+     items: Array.isArray(p.items) ? p.items : [], images: Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []),
+     variants: Array.isArray(p.variants) ? p.variants : [], status: p.status || 'tersedia', c: PALETTES[i % PALETTES.length]
+    }));
     const st = d.settings || {};
     STORE = {
      wa: /^62\d{8,13}$/.test(st.wa || '') ? st.wa : STORE.wa, waDisplay: st.wa_display || STORE.waDisplay,
@@ -2094,7 +2655,13 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
     };
     $('#emptyTitle').textContent = 'Parcel tidak ditemukan';
     $('#emptyMsg').textContent = 'Coba kata lain atau pilih kategori Semua.';
-    applyStore(); restoreCart(); renderChips(); renderGrid(); afterCart();
+    catalogReady = true;
+    SCHED = {
+     weekdays: (st.closed_weekdays || '').split(',').filter(x => x !== '').map(Number),
+     dates: (st.closed_dates || '').split(',').filter(Boolean), full: Array.isArray(st.full_dates) ? st.full_dates : []
+    };
+    renderFaqs(d.faqs || []);
+    applyStore(); applyBanner(st); restoreCart(); renderChips(); renderGrid(); afterCart();
    } catch (e) {
     $('#emptyTitle').textContent = 'Katalog belum bisa dimuat';
     $('#emptyMsg').innerHTML = 'Periksa koneksi internet, lalu <button class="chip" id="retryBtn" style="margin-top:10px">Coba lagi</button>';
@@ -2106,9 +2673,7 @@ Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
    $('#heroArt').innerHTML = art('basket', { a: '#FFFFFF', b: '#FBD9E0', r: '#D6A85A' }, { hero: true });
    $('#footBrand').innerHTML = '<img class="brand-logo" src="img/logo.png" alt="" width="40" height="40">' + '<span><span class="brand-name">Bingkisan <span>Kita</span></span></span>';
    $('#yr').textContent = new Date().getFullYear();
-   const d = new Date(); d.setDate(d.getDate() + 1);
-   const minDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-   $('#date').min = minDate; $('#odate').min = minDate;
+   setMinDate('', []); setMinDate('o', []);
    renderChips(); afterCart();
    loadCatalog();
   })();

@@ -589,6 +589,407 @@
    gap: 6px
   }
 
+  .gal {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 8px
+  }
+
+  .gitem {
+   position: relative;
+   aspect-ratio: 1;
+   border-radius: 12px;
+   overflow: hidden;
+   background: var(--kelopak-2);
+   border: 1px solid var(--garis)
+  }
+
+  .gitem img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block
+  }
+
+  .gitem .cover {
+   position: absolute;
+   left: 6px;
+   top: 6px;
+   background: var(--delima);
+   color: #fff;
+   font-size: 10.5px;
+   font-weight: 700;
+   padding: 2px 7px;
+   border-radius: 99px
+  }
+
+  .gitem .size {
+   position: absolute;
+   left: 6px;
+   bottom: 6px;
+   background: rgba(75, 15, 31, .78);
+   color: #fff;
+   font-size: 10px;
+   padding: 2px 6px;
+   border-radius: 99px
+  }
+
+  .gitem .gbtns {
+   position: absolute;
+   right: 4px;
+   top: 4px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px
+  }
+
+  .gitem .gbtns button {
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, .95);
+   display: grid;
+   place-items: center;
+   color: var(--anggur);
+   box-shadow: 0 1px 3px rgba(0, 0, 0, .15)
+  }
+
+  .gitem .gbtns button:disabled {
+   opacity: .35
+  }
+
+  .gitem .gbtns svg {
+   width: 15px;
+   height: 15px
+  }
+
+  .gadd {
+   aspect-ratio: 1;
+   border-radius: 12px;
+   border: 1.5px dashed var(--jambu);
+   display: grid;
+   place-items: center;
+   text-align: center;
+   color: var(--delima);
+   font-size: 12.5px;
+   font-weight: 600;
+   cursor: pointer;
+   padding: 6px
+  }
+
+  .ghead {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 8px
+  }
+
+  .ghead b {
+   font-size: 13px
+  }
+
+  .ghead small {
+   font-size: 12px;
+   color: var(--abu)
+  }
+
+  .vrow {
+   display: grid;
+   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.15fr) 34px;
+   gap: 6px;
+   align-items: center
+  }
+
+  .vrow input,
+  .vrow select {
+   height: 42px !important;
+   font-size: 13.5px !important;
+   padding: 0 8px !important
+  }
+
+  .vrow select {
+   padding-right: 2px !important
+  }
+
+  .vlist {
+   display: grid;
+   gap: 8px
+  }
+
+  .vhead {
+   display: grid;
+   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.15fr) 34px;
+   gap: 6px;
+   font-size: 11.5px;
+   color: var(--abu);
+   font-weight: 600
+  }
+
+  .box {
+   border: 1px solid var(--garis);
+   border-radius: 14px;
+   padding: 12px;
+   display: grid;
+   gap: 10px
+  }
+
+  .box>b {
+   font-size: 14px
+  }
+
+  .pill.pre {
+   background: #FFF1D6;
+   color: #8A5A00
+  }
+
+  .pill.habis {
+   background: #EEE;
+   color: #555
+  }
+
+  .range {
+   display: flex;
+   align-items: center;
+   gap: 10px
+  }
+
+  .range input {
+   flex: 1;
+   accent-color: var(--delima)
+  }
+
+  .range output {
+   min-width: 44px;
+   text-align: right;
+   font-weight: 700
+  }
+
+  .tbadge {
+   display: inline-grid;
+   place-items: center;
+   min-width: 20px;
+   height: 20px;
+   padding: 0 6px;
+   border-radius: 10px;
+   background: var(--delima);
+   color: #fff;
+   font-size: 11px;
+   margin-left: 4px
+  }
+
+  .tab.active .tbadge {
+   background: #fff;
+   color: var(--anggur)
+  }
+
+  .ohead {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   margin-bottom: 10px;
+   flex-wrap: wrap
+  }
+
+  .olist {
+   display: grid;
+   gap: 10px
+  }
+
+  .oitem {
+   background: #fff;
+   border: 1px solid var(--garis);
+   border-radius: 18px;
+   padding: 14px;
+   display: grid;
+   gap: 10px
+  }
+
+  .oitem.st-batal {
+   opacity: .6
+  }
+
+  .otop {
+   display: flex;
+   justify-content: space-between;
+   gap: 8px;
+   align-items: flex-start
+  }
+
+  .otop b {
+   font-size: 15px
+  }
+
+  .otop small {
+   display: block;
+   font-size: 12px;
+   color: var(--abu)
+  }
+
+  .ocode {
+   font-size: 12px;
+   font-weight: 700;
+   color: var(--delima);
+   letter-spacing: .3px
+  }
+
+  .opick {
+   background: var(--kelopak-2);
+   border-radius: 12px;
+   padding: 8px 10px;
+   font-size: 13.5px
+  }
+
+  .oitems {
+   list-style: none;
+   display: grid;
+   gap: 3px;
+   font-size: 13.5px
+  }
+
+  .oitems li {
+   display: flex;
+   justify-content: space-between;
+   gap: 8px
+  }
+
+  .oitems .pre {
+   font-size: 11.5px;
+   color: #8A5A00
+  }
+
+  .ototal {
+   display: flex;
+   justify-content: space-between;
+   font-weight: 700;
+   border-top: 1px dashed var(--garis);
+   padding-top: 8px
+  }
+
+  .onote {
+   font-size: 13px;
+   color: var(--abu);
+   white-space: pre-line
+  }
+
+  .oedit {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 8px
+  }
+
+  .oedit select,
+  .oedit textarea {
+   width: 100%;
+   border: 1px solid var(--garis);
+   border-radius: 10px;
+   padding: 0 10px;
+   height: 40px;
+   background: #fff;
+   font-size: 14px
+  }
+
+  .oedit textarea {
+   grid-column: 1/-1;
+   height: auto;
+   min-height: 60px;
+   padding: 8px 10px;
+   resize: vertical
+  }
+
+  .oact {
+   display: flex;
+   gap: 6px;
+   flex-wrap: wrap
+  }
+
+  .oact .btn {
+   height: 38px;
+   font-size: 13px;
+   padding: 0 14px
+  }
+
+  .btn-wa {
+   background: #1FA855;
+   color: #fff;
+   text-decoration: none
+  }
+
+  .rekap h2 {
+   font-size: 18px
+  }
+
+  .rekap ul {
+   list-style: none;
+   display: grid;
+   gap: 4px;
+   font-size: 14px
+  }
+
+  .rekap li {
+   display: flex;
+   justify-content: space-between;
+   gap: 8px
+  }
+
+  .days {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px
+  }
+
+  .days label {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   border: 1px solid var(--garis);
+   border-radius: 99px;
+   padding: 6px 12px;
+   font-size: 13.5px;
+   cursor: pointer
+  }
+
+  .days input {
+   accent-color: var(--delima)
+  }
+
+  .chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin-top: 6px
+  }
+
+  .chip2 {
+   display: inline-flex;
+   align-items: center;
+   gap: 4px;
+   background: var(--kelopak);
+   border-radius: 99px;
+   padding: 4px 4px 4px 12px;
+   font-size: 13px
+  }
+
+  .chip2 button {
+   width: 26px;
+   height: 26px;
+   border-radius: 50%;
+   display: grid;
+   place-items: center
+  }
+
+  .chip2 svg {
+   width: 13px;
+   height: 13px
+  }
+
+  .faqa {
+   font-size: 13px;
+   color: var(--abu);
+   white-space: pre-line;
+   margin-top: 2px
+  }
+
   .switch {
    display: flex;
    align-items: center;
@@ -713,14 +1114,51 @@
    </div>
   </header>
   <nav class="tabs" role="tablist">
-   <button class="tab active" data-tab="produk" role="tab">Produk</button>
+   <button class="tab active" data-tab="pesanan" role="tab">Pesanan <span class="tbadge" id="newBadge"
+     hidden></span></button>
+   <button class="tab" data-tab="produk" role="tab">Produk</button>
    <button class="tab" data-tab="kategori" role="tab">Kategori</button>
-   <button class="tab" data-tab="pengaturan" role="tab">Pengaturan toko</button>
+   <button class="tab" data-tab="faq" role="tab">FAQ</button>
+   <button class="tab" data-tab="pengaturan" role="tab">Pengaturan</button>
   </nav>
 
   <main class="wrap">
+   <!-- Pesanan -->
+   <section id="tab-pesanan">
+    <div class="bar">
+     <input id="oq" type="search" placeholder="Cari nama, nomor HP, atau nomor pesanan">
+     <select id="oStatus" class="btn-garis" style="height:44px;border-radius:12px;padding:0 10px"
+      aria-label="Filter status">
+      <option value="aktif">Belum selesai</option>
+      <option value="">Semua status</option>
+      <option value="baru">Baru</option>
+      <option value="dikonfirmasi">Dikonfirmasi</option>
+      <option value="siap">Siap diambil</option>
+      <option value="selesai">Selesai</option>
+      <option value="batal">Batal</option>
+     </select>
+    </div>
+    <div class="bar">
+     <label class="field" style="flex:1;min-width:150px;gap:2px"><small>Tanggal ambil</small><input id="oDate"
+       type="date" style="height:42px"></label>
+     <button class="btn btn-garis btn-kecil" id="oToday" type="button" style="align-self:end">Hari ini</button>
+     <button class="btn btn-garis btn-kecil" id="oClearDate" type="button" style="align-self:end">Semua tanggal</button>
+    </div>
+    <div class="card rekap" id="rekap" hidden></div>
+    <div class="ohead">
+     <p class="stat" id="oStat" style="margin:0"></p>
+     <div style="display:flex;gap:6px"><button class="btn btn-garis btn-kecil" id="oRefresh" type="button">Muat
+       ulang</button>
+      <button class="btn btn-garis btn-kecil" id="oCsv" type="button">Ekspor CSV</button>
+     </div>
+    </div>
+    <div class="olist" id="olist">
+     <p class="loading">Memuat pesanan…</p>
+    </div>
+   </section>
+
    <!-- Produk -->
-   <section id="tab-produk">
+   <section id="tab-produk" hidden>
     <div class="bar"><input id="q" type="search" placeholder="Cari produk"><select id="fCat" class="btn-garis"
       style="height:44px;border-radius:12px;padding:0 12px"></select></div>
     <p class="stat" id="pStat"></p>
@@ -750,8 +1188,54 @@
     </div>
    </section>
 
+   <!-- FAQ -->
+   <section id="tab-faq" hidden>
+    <form class="card" id="faqForm">
+     <h2 id="faqTitle">Tambah pertanyaan</h2>
+     <input type="hidden" id="faqId">
+     <div class="field"><label for="faqQ">Pertanyaan</label><input id="faqQ" maxlength="150" required
+       placeholder="Contoh: Apakah bisa dikirim?"></div>
+     <div class="field"><label for="faqA">Jawaban</label><textarea id="faqA" maxlength="800" required></textarea></div>
+     <div class="field"><label for="faqSort">Urutan</label><input id="faqSort" type="number" min="0" max="999"
+       value="10"></div>
+     <div style="display:flex;gap:8px"><button class="btn btn-merah" type="submit" style="flex:1">Simpan
+       pertanyaan</button>
+      <button class="btn btn-garis" type="button" id="faqCancel" hidden>Batal ubah</button>
+     </div>
+    </form>
+    <div class="card">
+     <h2>Daftar FAQ</h2>
+     <p class="note">Tampil di website bagian "Pertanyaan yang sering ditanyakan". Kalau kosong, bagian itu
+      disembunyikan.</p>
+     <div class="clist" id="faqList"></div>
+    </div>
+   </section>
+
    <!-- Pengaturan -->
    <section id="tab-pengaturan" hidden>
+    <form class="card" id="schedForm">
+     <h2>Jadwal pengambilan</h2>
+     <p class="note">Pembeli tidak bisa memilih tanggal saat toko tutup atau saat pesanan sudah penuh.</p>
+     <div class="field"><label>Tutup setiap hari</label>
+      <div class="days" id="cWeek">
+       <label><input type="checkbox" value="1"> Sen</label><label><input type="checkbox" value="2">
+        Sel</label><label><input type="checkbox" value="3"> Rab</label>
+       <label><input type="checkbox" value="4"> Kam</label><label><input type="checkbox" value="5">
+        Jum</label><label><input type="checkbox" value="6"> Sab</label><label><input type="checkbox" value="0">
+        Min</label>
+      </div>
+     </div>
+     <div class="field"><label for="cDate">Tanggal tutup (libur, hari raya, dll)</label>
+      <div style="display:flex;gap:8px"><input id="cDate" type="date" style="flex:1"><button type="button"
+        class="btn btn-garis btn-kecil" id="cAdd" style="height:46px">Tambah</button></div>
+      <div class="chips" id="cDates"></div>
+     </div>
+     <div class="field"><label for="cLimit">Maksimal pesanan per tanggal ambil</label><input id="cLimit" type="number"
+       min="1" max="999" placeholder="Kosongkan = tanpa batas">
+      <small>Pesanan yang dibatalkan tidak dihitung.</small>
+     </div>
+     <button class="btn btn-merah" type="submit">Simpan jadwal</button>
+    </form>
     <form class="card" id="setForm">
      <h2>Pengaturan toko</h2>
      <div class="field"><label for="sWa">Nomor WhatsApp penerima pesanan</label><input id="sWa" inputmode="tel"
@@ -762,7 +1246,36 @@
      <div class="field"><label for="sHours">Jam buka</label><input id="sHours" maxlength="100"></div>
      <div class="field"><label for="sMaps">Link Google Maps</label><input id="sMaps" type="url"
        placeholder="https://maps.app.goo.gl/…"></div>
-     <button class="btn btn-merah" type="submit">Simpan pengaturan</button>
+     <button class="btn btn-merah" type="submit">Simpan pengaturan toko</button>
+    </form>
+    <form class="card" id="bannerForm">
+     <h2>Banner promo</h2>
+     <p class="note">Tampil di bagian atas website, misalnya "Pre-order parcel Lebaran dibuka sampai 20 Maret".</p>
+     <label class="switch"><span><b style="font-size:14px">Tampilkan banner</b></span><input type="checkbox"
+       id="bActive"></label>
+     <div class="field"><label for="bText">Teks banner</label><input id="bText" maxlength="160"
+       placeholder="Pre-order parcel Lebaran dibuka!"></div>
+     <div class="field"><label for="bLink">Link (opsional)</label><input id="bLink" type="url"
+       placeholder="https://…"><small>Kosongkan kalau tidak perlu tombol link.</small></div>
+     <button class="btn btn-merah" type="submit">Simpan banner</button>
+    </form>
+    <form class="card" id="photoForm">
+     <h2>Pengaturan foto</h2>
+     <p class="note">Foto dikecilkan otomatis sebelum diunggah supaya website tetap ringan. Berlaku untuk foto yang
+      diunggah setelah ini.</p>
+     <div class="field"><label for="phMax">Lebar maksimal foto</label>
+      <select id="phMax">
+       <option value="800">800 px (paling ringan)</option>
+       <option value="1200">1200 px (seimbang, disarankan)</option>
+       <option value="1600">1600 px (paling tajam)</option>
+      </select>
+     </div>
+     <div class="field"><label for="phQ">Kualitas kompresi</label>
+      <div class="range"><input id="phQ" type="range" min="50" max="95" step="5" value="80"><output
+        id="phQOut">80%</output></div>
+      <small>Makin rendah makin ringan. 75–85% biasanya sudah tajam untuk HP.</small>
+     </div>
+     <button class="btn btn-merah" type="submit">Simpan pengaturan foto</button>
     </form>
    </section>
   </main>
@@ -778,19 +1291,20 @@
     </svg></button>
   </div>
   <form class="sheet-body" id="pForm" novalidate>
-   <div class="photo">
-    <div class="pthumb" id="fPhoto">Belum ada foto</div>
-    <div class="photo-act">
-     <label class="btn btn-garis btn-kecil" for="fFile">Pilih foto</label>
-     <input id="fFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-     <button type="button" class="btn btn-kecil" id="fRemove" style="color:var(--delima)" hidden>Hapus foto</button>
-     <small style="font-size:12px;color:var(--abu)">JPG, PNG, atau WebP. Otomatis dikecilkan.</small>
+   <div class="box">
+    <div class="ghead"><b>Foto produk</b><small id="gCount">0 / 6</small></div>
+    <div class="gal" id="gal"></div>
+    <input id="fFile" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="ghead">
+     <small id="gInfo">Foto pertama jadi sampul. Dikecilkan otomatis.</small>
+     <button type="button" class="btn btn-kecil" id="gClear" style="color:var(--delima);padding:0 6px">Hapus semua
+      foto</button>
     </div>
    </div>
    <div class="field"><label for="fName">Nama produk *</label><input id="fName" maxlength="100" required></div>
    <div class="row2">
     <div class="field"><label for="fCatSel">Kategori *</label><select id="fCatSel"></select></div>
-    <div class="field"><label for="fPrice">Harga (Rp) *</label><input id="fPrice" inputmode="numeric"
+    <div class="field" id="priceField"><label for="fPrice">Harga (Rp) *</label><input id="fPrice" inputmode="numeric"
       placeholder="250000" required></div>
    </div>
    <div class="row2">
@@ -806,11 +1320,37 @@
     <div class="field"><label for="fSort">Urutan tampil</label><input id="fSort" type="number" min="0" max="9999"
       value="0"></div>
    </div>
+   <div class="box">
+    <b>Status stok</b>
+    <div class="field"><select id="fStatus" aria-label="Status stok">
+      <option value="tersedia">Tersedia</option>
+      <option value="preorder">Pre-order</option>
+      <option value="habis">Habis (tidak bisa dipesan)</option>
+     </select></div>
+    <div class="row2" id="preBox" hidden>
+     <div class="field"><label for="fPreDays">Siap berapa hari?</label><input id="fPreDays" type="number" min="1"
+       max="60" value="3"></div>
+     <div class="field"><label for="fPreNote">Keterangan (opsional)</label><input id="fPreNote" maxlength="80"
+       placeholder="Contoh: Isi bisa request"></div>
+    </div>
+    <small style="font-size:12px;color:var(--abu)" id="preHint">Pembeli hanya bisa memilih tanggal ambil setelah lama
+     pre-order selesai.</small>
+   </div>
+   <div class="box">
+    <div class="ghead"><b>Varian (opsional)</b><small>Contoh: Kecil, Sedang, Besar</small></div>
+    <div class="vhead" id="vHead" hidden><span>Nama</span><span>Harga (Rp)</span><span>Status</span><span></span></div>
+    <small style="font-size:12px;color:var(--abu)" id="vNote" hidden>Status "Ikut" = mengikuti status stok produk di
+     atas.</small>
+    <div class="vlist" id="vList"></div>
+    <button type="button" class="btn btn-garis btn-kecil" id="vAdd">+ Tambah varian</button>
+    <small style="font-size:12px;color:var(--abu)">Kalau ada varian, harga produk otomatis "mulai dari" harga varian
+     termurah.</small>
+   </div>
    <div class="field"><label for="fDesc">Deskripsi</label><textarea id="fDesc" maxlength="600"></textarea></div>
    <div class="field"><label for="fItems">Isi parcel</label><textarea id="fItems"
      placeholder="Satu isi per baris&#10;Sirup 460 ml&#10;Biskuit kaleng 300 g"></textarea><small>Satu isi per baris,
      maksimal 20 baris.</small></div>
-   <div class="field"><label for="fArt">Ilustrasi cadangan (dipakai kalau belum ada foto)</label>
+   <div class="field"><label for="fArt">Ilustrasi cadangan (dipakai kalau tidak ada foto)</label>
     <select id="fArt">
      <option value="basket">Keranjang</option>
      <option value="fruit">Keranjang buah</option>
@@ -820,8 +1360,8 @@
     </select>
    </div>
    <label class="switch"><span><b style="font-size:14px">Tampilkan di toko</b><br><small
-      style="color:var(--abu);font-size:12px">Matikan kalau stok habis</small></span><input type="checkbox" id="fActive"
-     checked></label>
+      style="color:var(--abu);font-size:12px">Matikan untuk menyembunyikan produk sepenuhnya</small></span><input
+     type="checkbox" id="fActive" checked></label>
    <div class="err" id="pErr" hidden></div>
   </form>
   <div class="sheet-foot">
@@ -840,7 +1380,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-  let token = '', DATA = { products: [], categories: [], settings: {} };
+  let token = '', DATA = { products: [], categories: [], settings: {}, faqs: [], new_orders: 0 }, ORDERS = [];
   try { token = sessionStorage.getItem('bk_admin') || ''; } catch (e) { }
 
   function toast(msg, bad) {
@@ -918,23 +1458,31 @@
    $('#loginView').hidden = true; $('#appView').hidden = false;
    let exp = 0; try { exp = Number(sessionStorage.getItem('bk_exp')) || 0; } catch (e) { }
    $('#sessInfo').textContent = exp ? 'Bingkisan Kita · sesi s.d. ' + new Date(exp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'Bingkisan Kita';
-   await load();
+   await load(); await loadOrders();
   }
   async function load() {
    try { DATA = await api('/api/admin/data'); renderAll(); }
+   catch (e) { if (token) toast(e.message, true); }
+  }
+  async function loadOrders() {
+   try { ORDERS = (await api('/api/admin/orders')).orders || []; renderOrders(); }
    catch (e) { if (token) toast(e.message, true); }
   }
 
   /* ===== Tabs ===== */
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-   ['produk', 'kategori', 'pengaturan'].forEach(t => $('#tab-' + t).hidden = t !== b.dataset.tab);
+   ['pesanan', 'produk', 'kategori', 'faq', 'pengaturan'].forEach(t => $('#tab-' + t).hidden = t !== b.dataset.tab);
+   if (b.dataset.tab === 'pesanan') loadOrders();
   });
 
   /* ===== Render ===== */
   const catLabel = id => (DATA.categories.find(c => c.id === id) || {}).label || id;
-  function thumb(p) { return p.image ? `<img src="${API}/img/${esc(p.image)}" alt="" loading="lazy">` : 'Belum ada foto'; }
-  function renderAll() { renderFilter(); renderProducts(); renderCats(); renderSettings(); }
+  function thumb(p) { return p.image ? `<img src="${API}/img/${esc(p.image)}" alt="" loading="lazy">` : 'Tanpa foto'; }
+  function renderAll() {
+   renderFilter(); renderProducts(); renderCats(); renderSettings(); renderFaqs(); renderSchedule();
+   const n = DATA.new_orders || 0; $('#newBadge').hidden = !n; $('#newBadge').textContent = n;
+  }
   function renderFilter() {
    const cur = $('#fCat').value;
    $('#fCat').innerHTML = '<option value="">Semua kategori</option>' + DATA.categories.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
@@ -951,8 +1499,8 @@
       <div class="pthumb">${thumb(p)}</div>
       <div class="pinfo">
         <b>${esc(p.name)}</b>
-        <span>${esc(catLabel(p.cat))}</span>${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}${p.is_active ? '' : '<span class="pill off">Disembunyikan</span>'}
-        <strong>${rp(p.price)}</strong>
+        <span>${esc(catLabel(p.cat))} · ${(p.images || []).length} foto${(p.variants || []).length ? ' · ' + p.variants.length + ' varian' : ''}</span><br>${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}${p.status === 'preorder' ? `<span class="pill pre">Pre-order ${p.preorder_days} hari</span>` : ''}${p.status === 'habis' ? '<span class="pill habis">Habis</span>' : ''}${p.is_active ? '' : '<span class="pill off">Disembunyikan</span>'}
+        <strong>${(p.variants || []).length ? 'Mulai ' : ''}${rp(p.price)}</strong>
       </div>
       <div class="pact">
         <button class="ibtn" data-toggle="${p.id}" aria-label="${p.is_active ? 'Sembunyikan' : 'Tampilkan'} ${esc(p.name)}" title="${p.is_active ? 'Sembunyikan' : 'Tampilkan'}">
@@ -975,12 +1523,18 @@
    const s = DATA.settings || {};
    $('#sWa').value = s.wa || ''; $('#sWaD').value = s.wa_display || ''; $('#sAddr').value = s.address || '';
    $('#sHours').value = s.hours || ''; $('#sMaps').value = s.maps || '';
+   $('#bActive').checked = s.banner_active === '1'; $('#bText').value = s.banner_text || ''; $('#bLink').value = s.banner_link || '';
+   $('#phMax').value = s.photo_max || '1200'; $('#phQ').value = s.photo_quality || '80'; $('#phQOut').textContent = $('#phQ').value + '%';
   }
   $('#q').oninput = renderProducts; $('#fCat').onchange = renderProducts;
 
   /* ===== Aksi daftar produk ===== */
   function payload(p, patch) {
-   return Object.assign({ name: p.name, category_id: p.cat, price: p.price, tag: p.tag, description: p.desc, items: p.items, image_key: p.image, art: p.art, is_active: p.is_active, sort_order: p.sort_order }, patch);
+   return Object.assign({
+    name: p.name, category_id: p.cat, price: p.price, tag: p.tag, description: p.desc, items: p.items, images: p.images || [],
+    variants: p.variants || [], art: p.art, stock_status: p.status, preorder_days: p.preorder_days, preorder_note: p.preorder_note,
+    is_active: p.is_active, sort_order: p.sort_order
+   }, patch);
   }
   document.addEventListener('click', async e => {
    const t = e.target.closest('[data-toggle],[data-edit],[data-del],[data-delcat],[data-close]');
@@ -1010,9 +1564,21 @@
   });
 
   /* ===== Form produk ===== */
-  let editing = null, imageKey = '', newFile = null;
+  const MAX_IMG = 6;
+  const ICON = {
+   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+   right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  let editing = null;
+  let photos = [];   // { key } foto lama, atau { blob, url, info } foto baru yang belum diunggah
+  let variants = []; // { id, name, price, status }
+
   function openForm(p) {
-   editing = p || null; newFile = null; imageKey = p ? p.image : '';
+   editing = p || null;
+   photos.forEach(ph => ph.url && URL.revokeObjectURL(ph.url));
+   photos = (p ? (p.images || []) : []).map(k => ({ key: k }));
+   variants = p ? (p.variants || []).map(v => ({ ...v })) : [];
    $('#pTitle').textContent = p ? 'Ubah produk' : 'Tambah produk';
    $('#fName').value = p ? p.name : '';
    $('#fCatSel').value = p ? p.cat : (DATA.categories[0] || {}).id || '';
@@ -1023,35 +1589,79 @@
    $('#fItems').value = p ? (p.items || []).join('\n') : '';
    $('#fArt').value = p ? p.art : 'basket';
    $('#fActive').checked = p ? !!p.is_active : true;
+   $('#fStatus').value = p ? (p.status || 'tersedia') : 'tersedia';
+   $('#fPreDays').value = p && p.preorder_days ? p.preorder_days : 3;
+   $('#fPreNote').value = p ? (p.preorder_note || '') : '';
    $('#fFile').value = ''; $('#pErr').hidden = true;
-   setPhotoPreview(p && p.image ? `${API}/img/${p.image}` : '');
+   renderGallery(); renderVariants(); syncStatus();
    $('#overlay').classList.add('show'); $('#pSheet').classList.add('open'); document.body.classList.add('lock');
+   $('#pSheet .sheet-body').scrollTop = 0;
    setTimeout(() => $('#fName').focus(), 80);
   }
   function closeSheet() { $('#overlay').classList.remove('show'); $('#pSheet').classList.remove('open'); document.body.classList.remove('lock'); }
   $('#overlay').onclick = closeSheet;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
-  function setPhotoPreview(src) {
-   const box = $('#fPhoto'); box.innerHTML = '';
-   if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; box.appendChild(img); }
-   else box.textContent = 'Belum ada foto';
-   $('#fRemove').hidden = !src;
+  /* ---- Galeri foto ---- */
+  const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB';
+  function renderGallery() {
+   const g = $('#gal'); g.innerHTML = '';
+   photos.forEach((ph, i) => {
+    const d = document.createElement('div'); d.className = 'gitem';
+    const img = document.createElement('img'); img.alt = 'Foto ' + (i + 1);
+    img.src = ph.key ? `${API}/img/${encodeURIComponent(ph.key)}` : ph.url;
+    d.appendChild(img);
+    if (i === 0) { const c = document.createElement('span'); c.className = 'cover'; c.textContent = 'Sampul'; d.appendChild(c); }
+    if (ph.info) { const s = document.createElement('span'); s.className = 'size'; s.textContent = ph.info; d.appendChild(s); }
+    const btns = document.createElement('div'); btns.className = 'gbtns';
+    btns.innerHTML = `<button type="button" data-gdel="${i}" aria-label="Hapus foto ${i + 1}">${ICON.x}</button>
+      <button type="button" data-gmove="${i}" data-dir="-1" aria-label="Geser foto ${i + 1} ke kiri" ${i === 0 ? 'disabled' : ''}>${ICON.left}</button>
+      <button type="button" data-gmove="${i}" data-dir="1" aria-label="Geser foto ${i + 1} ke kanan" ${i === photos.length - 1 ? 'disabled' : ''}>${ICON.right}</button>`;
+    d.appendChild(btns); g.appendChild(d);
+   });
+   if (photos.length < MAX_IMG) {
+    const add = document.createElement('label'); add.className = 'gadd'; add.htmlFor = 'fFile';
+    add.textContent = photos.length ? '+ Tambah foto' : '+ Pilih foto'; g.appendChild(add);
+   }
+   $('#gCount').textContent = `${photos.length} / ${MAX_IMG}`;
+   $('#gClear').hidden = photos.length === 0;
+   $('#gInfo').textContent = photos.length ? 'Foto pertama jadi sampul. Geser dengan tombol panah.' : 'Belum ada foto. Website memakai ilustrasi cadangan.';
   }
-  $('#fRemove').onclick = () => { newFile = null; imageKey = ''; $('#fFile').value = ''; setPhotoPreview(''); };
-  $('#fFile').onchange = async e => {
-   const f = e.target.files[0]; if (!f) return;
-   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast('Format foto harus JPG, PNG, atau WebP', true); e.target.value = ''; return; }
-   try { newFile = await compress(f); setPhotoPreview(URL.createObjectURL(newFile)); }
-   catch (ex) { toast('Foto tidak bisa dibaca', true); }
+  $('#gal').addEventListener('click', e => {
+   const del = e.target.closest('[data-gdel]'), mv = e.target.closest('[data-gmove]');
+   if (del) { const ph = photos.splice(Number(del.dataset.gdel), 1)[0]; if (ph.url) URL.revokeObjectURL(ph.url); renderGallery(); }
+   if (mv && !mv.disabled) {
+    const i = Number(mv.dataset.gmove), j = i + Number(mv.dataset.dir);
+    [photos[i], photos[j]] = [photos[j], photos[i]]; renderGallery();
+   }
+  });
+  $('#gClear').onclick = () => {
+   if (!confirm('Hapus semua foto produk ini? Website akan memakai ilustrasi cadangan.')) return;
+   photos.forEach(ph => ph.url && URL.revokeObjectURL(ph.url)); photos = []; renderGallery();
   };
-  /* Kecilkan foto: maksimal 1200 px, WebP (JPEG bila browser tidak mendukung), di bawah 1,4 MB */
+  $('#fFile').onchange = async e => {
+   const files = [...e.target.files]; e.target.value = '';
+   const room = MAX_IMG - photos.length;
+   if (files.length > room) toast(`Maksimal ${MAX_IMG} foto. ${files.length - room} foto tidak ditambahkan.`, true);
+   $('#gInfo').textContent = 'Mengecilkan foto…';
+   for (const f of files.slice(0, room)) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast('Format foto harus JPG, PNG, atau WebP', true); continue; }
+    try {
+     const blob = await compress(f);
+     photos.push({ blob, url: URL.createObjectURL(blob), info: `${kb(f.size)} → ${kb(blob.size)}` });
+    } catch (ex) { toast(`Foto "${f.name}" tidak bisa diproses`, true); }
+   }
+   renderGallery();
+  };
+  /* Kecilkan foto sesuai Pengaturan foto (lebar maksimal + kualitas), format WebP atau JPEG */
   async function compress(file) {
+   const s = DATA.settings || {};
+   const maxSide = Number(s.photo_max) || 1200, quality = (Number(s.photo_quality) || 80) / 100;
    const bmp = await createImageBitmap(file);
-   const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+   const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-   for (const q of [0.82, 0.7, 0.55]) {
+   for (const q of [quality, Math.min(quality, .7), .55]) {
     let b = await new Promise(r => c.toBlob(r, 'image/webp', q));
     if (!b || b.type !== 'image/webp') b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
     if (b && b.size < 1.4 * 1024 * 1024) return b;
@@ -1059,29 +1669,83 @@
    throw new Error('Foto terlalu besar');
   }
 
+  /* ---- Status stok ---- */
+  function syncStatus() {
+   const pre = $('#fStatus').value === 'preorder' || variants.some(v => v.status === 'preorder');
+   $('#preBox').hidden = !pre; $('#preHint').hidden = !pre;
+  }
+  $('#fStatus').onchange = syncStatus;
+
+  /* ---- Varian ---- */
+  function renderVariants() {
+   const list = $('#vList'); list.innerHTML = '';
+   variants.forEach((v, i) => {
+    const row = document.createElement('div'); row.className = 'vrow field';
+    row.innerHTML = `<input data-vf="name" data-i="${i}" maxlength="40" placeholder="Nama" aria-label="Nama varian ${i + 1}">
+      <input data-vf="price" data-i="${i}" inputmode="numeric" placeholder="Harga" aria-label="Harga varian ${i + 1}">
+      <select data-vf="status" data-i="${i}" aria-label="Status varian ${i + 1}"><option value="ikut">Ikut</option><option value="tersedia">Tersedia</option><option value="preorder">Pre-order</option><option value="habis">Habis</option></select>
+      <button type="button" class="ibtn danger" data-vdel="${i}" aria-label="Hapus varian ${i + 1}">${ICON.x}</button>`;
+    row.querySelector('[data-vf="name"]').value = v.name || '';
+    row.querySelector('[data-vf="price"]').value = v.price ?? '';
+    row.querySelector('[data-vf="status"]').value = v.status || 'ikut';
+    list.appendChild(row);
+   });
+   $('#vHead').hidden = variants.length === 0; $('#vNote').hidden = variants.length === 0;
+   $('#vAdd').hidden = variants.length >= 8;
+   $('#priceField').hidden = variants.length > 0;
+   syncStatus();
+  }
+  $('#vList').addEventListener('input', e => {
+   const f = e.target.dataset.vf; if (!f) return;
+   const v = variants[Number(e.target.dataset.i)];
+   v[f] = f === 'price' ? e.target.value.replace(/\D/g, '') : e.target.value;
+   if (f === 'status') syncStatus();
+  });
+  $('#vList').addEventListener('change', e => { if (e.target.dataset.vf === 'status') { variants[Number(e.target.dataset.i)].status = e.target.value; syncStatus(); } });
+  $('#vList').addEventListener('click', e => { const d = e.target.closest('[data-vdel]'); if (d) { variants.splice(Number(d.dataset.vdel), 1); renderVariants(); } });
+  $('#vAdd').onclick = () => { variants.push({ name: '', price: '', status: 'ikut' }); renderVariants(); $('#vList').lastElementChild.querySelector('input').focus(); };
+
+  /* ---- Simpan ---- */
   $('#pForm').addEventListener('submit', async e => {
    e.preventDefault();
    const err = $('#pErr'), btn = $('#pSave'); err.hidden = true;
-   const price = Number(String($('#fPrice').value).replace(/\D/g, ''));
-   if (!$('#fName').value.trim()) { err.textContent = 'Nama produk wajib diisi.'; err.hidden = false; return; }
-   if (!price && price !== 0 || $('#fPrice').value.trim() === '') { err.textContent = 'Harga wajib diisi dengan angka.'; err.hidden = false; return; }
-   btn.disabled = true; btn.textContent = 'Menyimpan…';
+   const fail = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
+   const priceRaw = String($('#fPrice').value).replace(/\D/g, '');
+   if (!$('#fName').value.trim()) return fail('Nama produk wajib diisi.');
+   if (!variants.length && priceRaw === '') return fail('Harga wajib diisi dengan angka.');
+   for (const v of variants) {
+    if (!String(v.name || '').trim()) return fail('Setiap varian wajib punya nama.');
+    if (String(v.price) === '') return fail(`Harga varian "${v.name}" wajib diisi.`);
+   }
+   btn.disabled = true;
+   const uploaded = [];
    try {
-    if (newFile) {
-     btn.textContent = 'Mengunggah foto…';
-     const up = await api('/api/admin/upload', { method: 'POST', headers: { 'Content-Type': newFile.type }, body: newFile });
-     imageKey = up.key; newFile = null;
+    const keys = [];
+    let n = 0; const total = photos.filter(p => p.blob).length;
+    for (const ph of photos) {
+     if (ph.key) { keys.push(ph.key); continue; }
+     btn.textContent = `Mengunggah foto ${++n}/${total}…`;
+     const up = await api('/api/admin/upload', { method: 'POST', headers: { 'Content-Type': ph.blob.type }, body: ph.blob });
+     uploaded.push(up.key); keys.push(up.key);
     }
+    btn.textContent = 'Menyimpan…';
     const body = {
-     name: $('#fName').value, category_id: $('#fCatSel').value, price,
+     name: $('#fName').value, category_id: $('#fCatSel').value, price: Number(priceRaw || 0),
      tag: $('#fTag').value, sort_order: Number($('#fSort').value) || 0,
      description: $('#fDesc').value, items: $('#fItems').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20),
-     art: $('#fArt').value, image_key: imageKey, is_active: $('#fActive').checked ? 1 : 0
+     art: $('#fArt').value, images: keys, is_active: $('#fActive').checked ? 1 : 0,
+     stock_status: $('#fStatus').value, preorder_days: Number($('#fPreDays').value) || 0, preorder_note: $('#fPreNote').value,
+     variants: variants.map(v => ({ id: v.id, name: v.name, price: Number(v.price), status: v.status || 'ikut' }))
     };
     if (editing) await api('/api/admin/products/' + editing.id, { method: 'PUT', json: body });
     else await api('/api/admin/products', { method: 'POST', json: body });
+    photos.forEach(ph => ph.url && URL.revokeObjectURL(ph.url));
     closeSheet(); toast(editing ? 'Perubahan disimpan' : 'Produk ditambahkan'); await load();
-   } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+   } catch (ex) {
+    // foto yang sudah terunggah tapi produk gagal disimpan: hapus lagi supaya tidak jadi foto yatim
+    for (const k of uploaded) { try { await api('/api/admin/upload/' + k, { method: 'DELETE' }); } catch (_) { } }
+    fail(ex.message);
+   }
    btn.disabled = false; btn.textContent = 'Simpan produk';
   });
   $('#addBtn').onclick = () => openForm(null);
@@ -1097,13 +1761,171 @@
   });
 
   /* ===== Pengaturan ===== */
-  $('#setForm').addEventListener('submit', async e => {
+  async function saveSettings(patch, msg) {
+   const s = Object.assign({}, DATA.settings, patch);
+   try { await api('/api/admin/settings', { method: 'PUT', json: s }); toast(msg); await load(); }
+   catch (ex) { toast(ex.message, true); }
+  }
+  $('#setForm').addEventListener('submit', e => {
+   e.preventDefault();
+   saveSettings({ wa: $('#sWa').value, wa_display: $('#sWaD').value, address: $('#sAddr').value, hours: $('#sHours').value, maps: $('#sMaps').value }, 'Pengaturan toko disimpan');
+  });
+  $('#bannerForm').addEventListener('submit', e => {
+   e.preventDefault();
+   saveSettings({ banner_active: $('#bActive').checked ? '1' : '0', banner_text: $('#bText').value, banner_link: $('#bLink').value.trim() }, 'Banner disimpan');
+  });
+  $('#photoForm').addEventListener('submit', e => {
+   e.preventDefault();
+   saveSettings({ photo_max: $('#phMax').value, photo_quality: $('#phQ').value }, 'Pengaturan foto disimpan');
+  });
+  $('#phQ').oninput = () => $('#phQOut').textContent = $('#phQ').value + '%';
+
+  /* ===== Pesanan ===== */
+  const ST_LABEL = { baru: 'Baru', dikonfirmasi: 'Dikonfirmasi', siap: 'Siap diambil', selesai: 'Selesai', batal: 'Batal' };
+  const PAY_LABEL = { belum: 'Belum bayar', dp: 'DP', lunas: 'Lunas' };
+  const fmtD = iso => iso ? new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const fmtT = ms => new Date(ms).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const waNum = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); return d; };
+  function filteredOrders() {
+   const q = $('#oq').value.trim().toLowerCase(), st = $('#oStatus').value, dt = $('#oDate').value;
+   let list = ORDERS.filter(o =>
+    (!st || (st === 'aktif' ? !['selesai', 'batal'].includes(o.status) : o.status === st)) &&
+    (!dt || o.pickup_date === dt) &&
+    (!q || (o.code + ' ' + o.name + ' ' + o.phone).toLowerCase().includes(q)));
+   if (dt) list = list.slice().sort((x, y) => x.pickup_time.localeCompare(y.pickup_time));
+   return list;
+  }
+  function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v}</option>`).join(''); }
+  function renderOrders() {
+   const list = filteredOrders();
+   $('#oStat').textContent = `${list.length} pesanan ditampilkan · ${ORDERS.filter(o => o.status === 'baru').length} baru`;
+   const n = ORDERS.filter(o => o.status === 'baru').length; $('#newBadge').hidden = !n; $('#newBadge').textContent = n;
+   $('#olist').innerHTML = list.length ? list.map(o => `
+    <article class="oitem st-${o.status}" data-oid="${o.id}">
+      <div class="otop">
+        <div><span class="ocode">${esc(o.code)}</span><b style="display:block">${esc(o.name)}</b><small>${esc(o.phone)} · dipesan ${fmtT(o.created_at)}</small></div>
+        <span class="pill ${o.status === 'batal' ? 'off' : o.status === 'baru' ? '' : 'pre'}">${ST_LABEL[o.status] || esc(o.status)}</span>
+      </div>
+      <div class="opick">Ambil <b>${fmtD(o.pickup_date)}</b>, jam ${esc(o.pickup_time)}</div>
+      <ul class="oitems">${(o.items || []).map(i => `<li><span>${esc(i.title)} ×${i.qty}${i.status === 'preorder' ? ` <span class="pre">(Pre-order ${i.days} hari)</span>` : ''}</span><span>${rp(i.price * i.qty)}</span></li>`).join('')}</ul>
+      <div class="ototal"><span>Total</span><span>${rp(o.total)}</span></div>
+      ${o.note ? `<div class="onote"><b>Catatan pembeli:</b> ${esc(o.note)}</div>` : ''}
+      <div class="oedit">
+        <select data-of="status" aria-label="Status pesanan ${esc(o.code)}">${opts(ST_LABEL, o.status)}</select>
+        <select data-of="payment" aria-label="Pembayaran ${esc(o.code)}">${opts(PAY_LABEL, o.payment)}</select>
+        <textarea data-of="admin_note" maxlength="300" placeholder="Catatan internal (hanya terlihat admin)" aria-label="Catatan internal ${esc(o.code)}">${esc(o.admin_note || '')}</textarea>
+      </div>
+      <div class="oact">
+        <button class="btn btn-merah" data-osave="${o.id}">Simpan</button>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.phone)}?text=${encodeURIComponent(`Halo ${o.name}, terima kasih sudah memesan di Bingkisan Kita. Pesanan ${o.code} `)}">Chat WA</a>
+        <button class="btn btn-garis" data-odel="${o.id}" style="color:var(--delima)">Hapus</button>
+      </div>
+    </article>`).join('') : '<p class="loading">Belum ada pesanan yang cocok.</p>';
+   renderRekap();
+  }
+  function renderRekap() {
+   const dt = $('#oDate').value, box = $('#rekap');
+   if (!dt) { box.hidden = true; return; }
+   const os = ORDERS.filter(o => o.pickup_date === dt && o.status !== 'batal');
+   const items = {};
+   os.forEach(o => (o.items || []).forEach(i => items[i.title] = (items[i.title] || 0) + i.qty));
+   const lunas = os.filter(o => o.payment === 'lunas').length;
+   box.hidden = false;
+   box.innerHTML = `<h2>Rekap ${fmtD(dt)}</h2>
+    <p class="note">${os.length} pesanan (tanpa yang batal) · ${lunas} lunas · total ${rp(os.reduce((s, o) => s + o.total, 0))}</p>
+    ${Object.keys(items).length ? `<ul>${Object.entries(items).sort((x, y) => y[1] - x[1]).map(([t, q]) => `<li><span>${esc(t)}</span><b>×${q}</b></li>`).join('')}</ul>` : '<p class="note">Belum ada parcel yang perlu disiapkan.</p>'}`;
+  }
+  ['#oq', '#oStatus', '#oDate'].forEach(s => $(s).addEventListener('input', renderOrders));
+  $('#oToday').onclick = () => { const d = new Date(); $('#oDate').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; renderOrders(); };
+  $('#oClearDate').onclick = () => { $('#oDate').value = ''; renderOrders(); };
+  $('#oRefresh').onclick = async () => { await loadOrders(); toast('Pesanan dimuat ulang'); };
+  $('#olist').addEventListener('click', async e => {
+   const sv = e.target.closest('[data-osave]'), dl = e.target.closest('[data-odel]');
+   if (sv) {
+    const card = sv.closest('.oitem'), id = sv.dataset.osave;
+    const body = {
+     status: card.querySelector('[data-of="status"]').value, payment: card.querySelector('[data-of="payment"]').value,
+     admin_note: card.querySelector('[data-of="admin_note"]').value
+    };
+    sv.disabled = true;
+    try { await api('/api/admin/orders/' + id, { method: 'PUT', json: body }); Object.assign(ORDERS.find(o => o.id == id), body); renderOrders(); toast('Pesanan diperbarui'); }
+    catch (ex) { toast(ex.message, true); sv.disabled = false; }
+   }
+   if (dl) {
+    const o = ORDERS.find(x => x.id == dl.dataset.odel);
+    if (!confirm(`Hapus pesanan ${o.code} atas nama ${o.name}? Data ini tidak bisa dikembalikan.`)) return;
+    try { await api('/api/admin/orders/' + o.id, { method: 'DELETE' }); ORDERS = ORDERS.filter(x => x !== o); renderOrders(); toast('Pesanan dihapus'); }
+    catch (ex) { toast(ex.message, true); }
+   }
+  });
+  /* Ekspor CSV (pemisah titik koma, cocok untuk Excel berbahasa Indonesia) */
+  $('#oCsv').onclick = () => {
+   const list = filteredOrders();
+   if (!list.length) { toast('Tidak ada pesanan untuk diekspor', true); return; }
+   // sel yang diawali = + - @ diberi tanda kutip supaya tidak dijalankan sebagai rumus Excel
+   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+   const head = ['Nomor pesanan', 'Dipesan', 'Nama', 'No. HP', 'Tanggal ambil', 'Jam ambil', 'Isi pesanan', 'Total', 'Status', 'Pembayaran', 'Catatan pembeli', 'Catatan admin'];
+   const rows = list.map(o => [o.code, fmtT(o.created_at), o.name, o.phone, o.pickup_date, o.pickup_time,
+   (o.items || []).map(i => `${i.title} x${i.qty}`).join(', '), o.total, ST_LABEL[o.status] || o.status, PAY_LABEL[o.payment] || o.payment, o.note, o.admin_note]);
+   const csv = '﻿' + [head, ...rows].map(r => r.map(cell).join(';')).join('\r\n');
+   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+   const a = document.createElement('a'); a.href = url; a.download = `pesanan-bingkisan-kita-${new Date().toISOString().slice(0, 10)}.csv`;
+   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+   toast(`${list.length} pesanan diekspor`);
+  };
+
+  /* ===== FAQ ===== */
+  function renderFaqs() {
+   const f = DATA.faqs || [];
+   $('#faqList').innerHTML = f.length ? f.map(x => `
+    <div class="citem" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${esc(x.question)}</b><div class="faqa">${esc(x.answer)}</div><span>urutan ${x.sort_order}</span></div>
+      <button class="ibtn" data-fedit="${x.id}" aria-label="Ubah pertanyaan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+      <button class="ibtn danger" data-fdel="${x.id}" aria-label="Hapus pertanyaan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`).join('')
+    : '<p class="note">Belum ada FAQ.</p>';
+  }
+  function resetFaq() { $('#faqId').value = ''; $('#faqQ').value = ''; $('#faqA').value = ''; $('#faqSort').value = ((DATA.faqs || []).length + 1) * 10; $('#faqTitle').textContent = 'Tambah pertanyaan'; $('#faqCancel').hidden = true; }
+  $('#faqList').addEventListener('click', async e => {
+   const ed = e.target.closest('[data-fedit]'), dl = e.target.closest('[data-fdel]');
+   if (ed) {
+    const x = DATA.faqs.find(f => f.id == ed.dataset.fedit); $('#faqId').value = x.id; $('#faqQ').value = x.question; $('#faqA').value = x.answer; $('#faqSort').value = x.sort_order;
+    $('#faqTitle').textContent = 'Ubah pertanyaan'; $('#faqCancel').hidden = false; $('#faqForm').scrollIntoView({ behavior: 'smooth' });
+   }
+   if (dl) {
+    if (!confirm('Hapus pertanyaan ini?')) return;
+    try { await api('/api/admin/faqs/' + dl.dataset.fdel, { method: 'DELETE' }); toast('Pertanyaan dihapus'); await load(); } catch (ex) { toast(ex.message, true); }
+   }
+  });
+  $('#faqCancel').onclick = resetFaq;
+  $('#faqForm').addEventListener('submit', async e => {
    e.preventDefault();
    try {
-    await api('/api/admin/settings', { method: 'PUT', json: { wa: $('#sWa').value, wa_display: $('#sWaD').value, address: $('#sAddr').value, hours: $('#sHours').value, maps: $('#sMaps').value } });
-    toast('Pengaturan disimpan'); await load();
+    await api('/api/admin/faqs', { method: 'POST', json: { id: Number($('#faqId').value) || 0, question: $('#faqQ').value, answer: $('#faqA').value, sort_order: Number($('#faqSort').value) || 0 } });
+    toast('Pertanyaan disimpan'); resetFaq(); await load();
    }
    catch (ex) { toast(ex.message, true); }
+  });
+
+  /* ===== Jadwal pengambilan ===== */
+  let closedDates = [];
+  const XSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function renderSchedule() {
+   const s = DATA.settings || {};
+   const wk = (s.closed_weekdays || '').split(',');
+   document.querySelectorAll('#cWeek input').forEach(c => c.checked = wk.includes(c.value));
+   closedDates = (s.closed_dates || '').split(',').filter(Boolean);
+   $('#cLimit').value = s.daily_limit || '';
+   renderClosed();
+  }
+  function renderClosed() {
+   $('#cDates').innerHTML = closedDates.length ? closedDates.map(d => `<span class="chip2">${fmtD(d)}<button type="button" data-cdel="${d}" aria-label="Hapus tanggal ${d}">${XSVG}</button></span>`).join('')
+    : '<small style="font-size:12px;color:var(--abu)">Belum ada tanggal tutup.</small>';
+  }
+  $('#cAdd').onclick = () => { const d = $('#cDate').value; if (!d) return; if (!closedDates.includes(d)) closedDates.push(d); closedDates.sort(); $('#cDate').value = ''; renderClosed(); };
+  $('#cDates').addEventListener('click', e => { const b = e.target.closest('[data-cdel]'); if (b) { closedDates = closedDates.filter(d => d !== b.dataset.cdel); renderClosed(); } });
+  $('#schedForm').addEventListener('submit', e => {
+   e.preventDefault();
+   const wk = [...document.querySelectorAll('#cWeek input:checked')].map(c => c.value).join(',');
+   saveSettings({ closed_weekdays: wk, closed_dates: closedDates.join(','), daily_limit: $('#cLimit').value.trim() }, 'Jadwal pengambilan disimpan');
   });
 
   /* ===== Mulai ===== */
